@@ -97,7 +97,7 @@ main{flex:1;width:100%;max-width:1360px;margin:0 auto;padding:0 clamp(18px,4vw,4
 
 /* ---------- Odometer ---------- */
 .odo{display:inline-flex;align-items:flex-start;font-family:var(--disp);font-weight:900;line-height:1;height:1em;overflow:hidden;vertical-align:bottom}
-.odo .col{display:block;height:1em;width:.5em;overflow:hidden;position:relative}
+.odo .col{display:block;height:1em;width:.545em;overflow:hidden;position:relative}
 .odo .col.d{text-align:center}
 .odo .strip{display:flex;flex-direction:column;transform:translateY(calc(var(--n,0)*-1em));transition:transform var(--dur,.45s) var(--out)}
 .odo .strip span{display:block;height:1em;line-height:1;text-align:center}
@@ -367,3 +367,119 @@ body.shake main,body.shake .top{animation:shake .5s linear both}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ======================= Multiplayer ======================= */
+.btn.small{min-height:50px;padding:0 22px;font-size:1.25rem;--sh:4px}
+.intro-actions .btn{flex:0 0 auto}
+.linkbtn{justify-self:start;font:700 .78rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.75;padding:8px 0;transition:opacity .15s,transform .15s var(--out)}
+.linkbtn:hover{opacity:1;transform:translateX(-3px)}
+.mp-msg{min-height:1.4em;color:var(--sand);font-size:.85rem;line-height:1.4}
+.mp-msg.err{color:oklch(0.78 0.17 28)}
+
+/* Menü */
+.mpm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:calc(100dvh - 170px);padding-block:clamp(10px,3vw,40px)}
+.mp-h{font:900 clamp(4rem,10vw,9rem)/.82 var(--disp);text-transform:uppercase;text-shadow:5px 5px 0 var(--ink);display:grid;justify-items:start;gap:.04em;margin-bottom:28px}
+.mp-h span{display:inline-block;animation:slam .8s var(--slam) both}
+.mp-h .hl2{background:var(--sand);color:var(--ink);padding:0 .1em;text-shadow:none;box-shadow:6px 6px 0 var(--ink);transform:rotate(-2deg);animation-delay:.14s}
+.mpm-panel{gap:16px}
+.field{display:grid;gap:8px}
+.field .label{color:var(--sand);opacity:1}
+.field input{width:100%;height:62px;background:var(--ink);border:3px solid var(--ink);color:var(--paper);font:800 1.9rem/1 var(--disp);letter-spacing:.06em;padding:0 16px;border-radius:0;outline:none;transition:border-color .15s,box-shadow .15s}
+.field input::placeholder{color:oklch(0.96 0.02 92 / .28)}
+.field input:focus{border-color:var(--sand);box-shadow:5px 5px 0 var(--sand)}
+#codeInput{text-transform:uppercase;letter-spacing:.5em;text-align:center;padding-left:.5em}
+.or{display:flex;align-items:center;gap:14px;font:700 .75rem var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.or::before,.or::after{content:"";flex:1;height:3px;background:var(--ink)}
+.mpm-panel .btn{width:100%}
+
+/* Lobby */
+.lobby{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:calc(100dvh - 170px);padding-block:clamp(10px,3vw,40px)}
+.kicker em{font-style:normal;opacity:.75}
+.code{display:flex;gap:clamp(6px,1.2vw,14px);margin:10px 0 24px}
+.code span{display:grid;place-items:center;width:clamp(54px,9vw,118px);aspect-ratio:3/4;background:var(--paper);color:var(--ink);
+  font:900 clamp(3.4rem,8vw,7.6rem)/1 var(--disp);box-shadow:6px 6px 0 var(--ink);transform:rotate(var(--r,0deg));
+  animation:slam .7s var(--slam) both;animation-delay:calc(var(--i)*.08s + .1s)}
+.code span:nth-child(odd){--r:-2deg}.code span:nth-child(even){--r:1.6deg;background:var(--sand)}
+.code-actions{display:flex;gap:12px;margin-bottom:22px}
+.lobby-panel{gap:18px}
+.lobby-panel .label{color:var(--sand);opacity:1}
+.lobby-panel .label b{color:var(--paper)}
+.players{list-style:none;padding:0;display:grid;gap:8px;max-height:36vh;overflow:auto}
+.players li{display:flex;align-items:center;gap:12px;background:var(--ink);padding:9px 14px 7px;border-left:8px solid var(--pc);animation:ticket .5s var(--slam) both}
+.players b{font:800 1.7rem/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{font:800 .85rem/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;padding:4px 8px 3px;background:var(--sand);color:var(--ink)}
+.pill.you{background:var(--paper)}
+.pill.off{background:var(--bad);color:var(--ink)}
+.players .grow{flex:1}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.set{display:grid;gap:8px}
+.seg{display:flex;border:3px solid var(--ink);background:var(--ink);gap:3px}
+.seg button{flex:1;padding:9px 4px 7px;font:800 1.15rem/1 var(--disp);letter-spacing:.04em;background:var(--blue-deep);color:var(--paper);transition:background .12s}
+.seg button:hover:not(:disabled){background:var(--blue)}
+.seg button[aria-checked=true]{background:var(--sand);color:var(--ink)}
+.seg button:disabled{cursor:default;opacity:.7}
+.seg button:focus-visible{outline-offset:-3px}
+.lobby-panel .actions .btn{width:100%}
+
+/* Scoreboard im Spiel */
+.board{grid-column:1/-1;margin-bottom:-8px}
+.board ol{display:flex;gap:10px;list-style:none;padding:2px 2px 10px;overflow-x:auto;scrollbar-width:thin}
+.pchip{flex:0 0 auto;display:flex;align-items:center;gap:12px;min-width:170px;background:var(--ink);padding:8px 14px 6px;border-left:8px solid var(--pc);transition:transform .3s var(--out)}
+.pchip.me{box-shadow:0 0 0 3px var(--sand)}
+.pchip b{font:800 1.25rem/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;max-width:9ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pchip .ps{margin-left:auto;font:900 1.5rem/1 var(--disp);color:var(--sand)}
+.pchip .st{width:12px;height:12px;border:3px solid var(--paper);opacity:.6;animation:blink 1s steps(2) infinite}
+.pchip.locked .st{background:var(--good);border-color:var(--good);opacity:1;animation:none}
+.pchip.gone{opacity:.4}
+.pchip.lead::after{content:"★";color:var(--sand);font-size:1rem}
+.pchip.bump{animation:pulse .5s var(--out)}
+
+/* Timer */
+.timer{display:flex;align-items:center;gap:14px}
+.timer-bar{flex:1;height:14px;background:var(--ink);border:3px solid var(--ink)}
+.timer-bar i{display:block;height:100%;background:var(--sand);transform-origin:left}
+.timer.low .timer-bar i{background:var(--bad)}
+.timer.low #timerText{color:var(--bad);animation:blink .5s steps(2) infinite}
+#timerText{font:900 1.6rem/1 var(--disp);min-width:3.2ch;text-align:right}
+
+/* Pins & Rundenranking */
+.track.mp{height:192px}
+.track.mp .ticks{top:160px}
+.pins .pin{position:absolute;left:calc(var(--th)/2 + (100% - var(--th))*var(--t));top:calc(94px + var(--row)*30px);transform:translateX(-50%);
+  width:28px;height:28px;display:grid;place-items:center;background:var(--pc);color:var(--ink);font:900 1rem/1 var(--disp);border:3px solid var(--ink);
+  animation:pindrop .5s var(--slam) both;animation-delay:calc(var(--i)*110ms + .3s)}
+.pins .pin::before{content:"";position:absolute;left:50%;bottom:100%;margin-left:-2px;width:4px;height:calc(var(--row)*30px + 6px);background:var(--pc)}
+.pin.me{box-shadow:0 0 0 3px var(--paper)}
+@keyframes pindrop{from{opacity:0;transform:translate(-50%,-40px) scale(1.4)}to{opacity:1;transform:translateX(-50%)}}
+.rrank{list-style:none;padding:0;display:grid;gap:6px}
+.rrank li{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;align-items:center;gap:12px;background:var(--ink);padding:7px 12px 5px;border-left:6px solid var(--pc);
+  animation:ticket .45s var(--slam) both;animation-delay:calc(var(--i)*90ms)}
+.rrank li.me{box-shadow:0 0 0 3px var(--sand)}
+.rrank .pos{font:900 1.3rem/1 var(--disp);color:var(--sand)}
+.rrank b{font:800 1.2rem/1 var(--disp);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rrank .g{font:600 .78rem var(--mono);opacity:.7}
+.rrank .p{font:900 1.5rem/1 var(--disp);color:var(--c)}
+
+/* Mehrspieler-Ende */
+.mpend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,80px);padding-block:clamp(10px,3vw,40px);align-items:start}
+.mpend.go .badge{animation:slam .9s var(--slam) both}
+.mpend .rank{margin-top:6px;overflow-wrap:anywhere}
+.youplace{margin-top:16px;font:800 1.6rem/1.1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.standings li{grid-template-columns:62px minmax(0,1fr) auto}
+.standings li.me{outline:4px solid var(--sand);outline-offset:2px}
+.standings .place{font:900 3rem/1 var(--disp);text-align:center}
+.standings li.first{background:var(--sand)}
+.standings .rounds{display:flex;gap:3px;margin-top:8px;flex-wrap:wrap}
+.standings .rounds i{width:12px;height:12px;background:var(--c);display:block}
+.standings .rc-pts{background:var(--ink);color:var(--sand)}
+
+@media (max-width:960px){
+  .mpm,.lobby,.mpend{grid-template-columns:1fr;min-height:0}
+  .settings{grid-template-columns:1fr}
+  .players{max-height:none}
+  .pchip{min-width:140px}
+  .mp-h{font-size:clamp(3.4rem,17vw,6rem)}
+}
+
+.game>*,.lobby>*,.mpm>*,.mpend>*{min-width:0}
+.board{max-width:100%}

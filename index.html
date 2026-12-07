@@ -50,7 +50,8 @@
       </h1>
       <p class="lede">Zehn Skins. Ein Slider. Je näher am Marktpreis, desto mehr Punkte. Den echten Preis gibt's per Case-Opening-Reel.</p>
       <div class="intro-actions">
-        <button class="btn" id="startBtn" type="button"><span>Spiel starten</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2"/></svg></button>
+        <button class="btn" id="startBtn" type="button"><span>Solo spielen</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2"/></svg></button>
+        <button class="btn alt" id="mpBtn" type="button"><span>Multiplayer</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="8" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.8" fill="currentColor"/><path d="M1.5 20c0-4 3-6.4 6.5-6.4s6.5 2.4 6.5 6.4zM15 14.4c.7-.3 1.4-.4 2-.4 3.3 0 5.5 2.1 5.5 5.6H16.6" fill="currentColor"/></svg></button>
         <p class="best" id="bestLine" hidden><span class="label">Highscore</span><b id="bestNum">0</b></p>
       </div>
     </div>
@@ -58,6 +59,7 @@
 
   <!-- RUNDE -->
   <section class="screen game" id="game" hidden>
+    <div class="board" id="board" hidden><ol id="boardList" aria-label="Spielstand"></ol></div>
     <div class="stage" id="stage">
       <div class="stage-bg"></div>
       <div class="ghost" id="ghost" aria-hidden="true"></div>
@@ -77,6 +79,7 @@
     </div>
 
     <div class="panel chamf" id="panel">
+      <div class="timer" id="timer" hidden><div class="timer-bar"><i id="timerFill"></i></div><span id="timerText">0:30</span></div>
       <div class="price-block">
         <span class="label">Dein Tipp</span>
         <output class="odo big" id="guessOdo" for="slider"></output>
@@ -84,6 +87,7 @@
 
       <div class="track" id="track" style="--g:.5;--a:.5;--lo:.5;--hi:.5">
         <div class="rail"><div class="fill"></div><div class="span" id="span"></div></div>
+        <div class="pins" id="pins" aria-hidden="true"></div>
         <div class="flag" id="flag"><span id="flagPrice"></span></div>
         <input id="slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Dein Preis-Tipp in Euro">
         <div class="ticks" id="ticks" aria-hidden="true"></div>
@@ -97,6 +101,8 @@
           <p class="delta" id="delta"></p>
         </div>
       </div>
+
+      <ol class="rrank" id="rrank" hidden aria-label="Rundenwertung"></ol>
 
       <div class="actions">
         <button class="btn" id="lockBtn" type="button"><span>Tipp festlegen</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></button>
@@ -119,6 +125,70 @@
       </div>
     </div>
     <ol class="recap" id="recap"></ol>
+  </section>
+
+  <!-- MULTIPLAYER: MENÜ -->
+  <section class="screen mpm" id="mpMenu" hidden>
+    <div class="mpm-copy">
+      <p class="kicker"><span>Multiplayer</span></p>
+      <h2 class="mp-h"><span>Gegen-</span><span class="hl2">einander</span></h2>
+      <p class="lede">Lobby erstellen, Code teilen, losspielen. Alle raten dieselben Skins, wer am Ende die meisten Punkte hat, gewinnt.</p>
+    </div>
+    <form class="panel chamf mpm-panel" id="mpForm" autocomplete="off">
+      <label class="field"><span class="label">Dein Name</span>
+        <input id="nameInput" maxlength="14" placeholder="Spielername" spellcheck="false" autocomplete="nickname"></label>
+      <button class="btn" id="createBtn" type="button"><span>Lobby erstellen</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></button>
+      <div class="or"><span>oder</span></div>
+      <label class="field"><span class="label">Lobby-Code</span>
+        <input id="codeInput" maxlength="5" placeholder="ABCDE" spellcheck="false" autocapitalize="characters" autocomplete="off" inputmode="text"></label>
+      <button class="btn alt" id="joinBtn" type="submit"><span>Beitreten</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2"/></svg></button>
+      <p class="mp-msg" id="mpMsg" role="alert"></p>
+      <button class="linkbtn" id="mpBack" type="button">← Zurück</button>
+    </form>
+  </section>
+
+  <!-- MULTIPLAYER: LOBBY -->
+  <section class="screen lobby" id="lobby" hidden>
+    <div class="lobby-head">
+      <p class="kicker"><span>Lobby</span><em id="lobbyRole"></em></p>
+      <div class="code" id="lobbyCode" aria-label="Lobby-Code"></div>
+      <div class="code-actions">
+        <button class="btn alt small" id="copyLink" type="button"><span>Einladungslink kopieren</span></button>
+      </div>
+      <p class="lede" id="lobbyHint"></p>
+    </div>
+    <div class="panel chamf lobby-panel">
+      <p class="label">Spieler <b id="plCount"></b></p>
+      <ol class="players" id="players"></ol>
+      <div class="settings" id="settings">
+        <div class="set"><span class="label">Runden</span>
+          <div class="seg" id="segRounds" role="radiogroup" aria-label="Runden"><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="15">15</button><button type="button" data-v="20">20</button></div></div>
+        <div class="set"><span class="label">Zeit pro Runde</span>
+          <div class="seg" id="segTimer" role="radiogroup" aria-label="Zeit pro Runde"><button type="button" data-v="0">Aus</button><button type="button" data-v="20">20 s</button><button type="button" data-v="30">30 s</button><button type="button" data-v="45">45 s</button></div></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="startMpBtn" type="button"><span>Spiel starten</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2"/></svg></button>
+      </div>
+      <p class="mp-msg" id="lobbyMsg" role="status"></p>
+      <button class="linkbtn" id="leaveBtn" type="button">← Lobby verlassen</button>
+    </div>
+  </section>
+
+  <!-- MULTIPLAYER: ENDE -->
+  <section class="screen mpend" id="mpEnd" hidden>
+    <div class="end-head">
+      <p class="kicker"><span>Endstand</span></p>
+      <svg class="badge crown" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 92L6 36l32 26 22-40 22 40 32-26-6 56z" fill="#f2d16b" stroke="#14213f" stroke-width="6" stroke-linejoin="miter"/><path d="M12 92h96v14H12z" fill="#f2d16b" stroke="#14213f" stroke-width="6"/></svg>
+      <p class="label">Gewinner</p>
+      <h2 class="rank" id="winnerName" aria-live="polite"></h2>
+      <div class="big-score"><span class="odo huge" id="winnerOdo"></span><span class="of">Punkte</span></div>
+      <p class="youplace" id="youPlace"></p>
+      <div class="end-actions">
+        <button class="btn" id="backLobbyBtn" type="button"><span>Zur Lobby</span></button>
+        <button class="btn alt" id="leaveEndBtn" type="button"><span>Verlassen</span></button>
+      </div>
+    </div>
+    <ol class="recap standings" id="standings"></ol>
   </section>
 
 </main>
@@ -145,6 +215,8 @@
 </footer>
 
 <script src="data.js"></script>
+<script src="vendor/peerjs.min.js"></script>
 <script src="app.js"></script>
+<script src="mp.js"></script>
 </body>
 </html>

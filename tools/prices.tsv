@@ -1,0 +1,388 @@
+# Waffe | Skin<TAB>Abnutzung (FN/MW/FT/WW/BS)<TAB>ungefährer Marktpreis in EUR
+# Näherungswerte aus dem Gedächtnis (Stand ca. 2025), keine Live-Daten. Hier anpassen, dann tools/build_data.py ausführen.
+AK-47 | Redline	FT	14
+AK-47 | Asiimov	FT	38
+AK-47 | Vulcan	FT	75
+AK-47 | Fire Serpent	FT	1100
+AK-47 | Case Hardened	FT	50
+AK-47 | Neon Revolution	FT	20
+AK-47 | Bloodsport	FT	28
+AK-47 | Head Shot	FT	18
+AK-47 | The Empress	FT	45
+AK-47 | Fuel Injector	FT	17
+AK-47 | Aquamarine Revenge	FT	20
+AK-47 | Frontside Misty	FT	10
+AK-47 | Gold Arabesque	FT	600
+AK-47 | Wasteland Rebel	FT	9
+AK-47 | Jaguar	FT	9
+AK-47 | Point Disarray	FT	8
+AK-47 | Phantom Disruptor	FT	4
+AK-47 | Slate	FT	4
+AK-47 | Safari Mesh	FT	0.5
+AK-47 | Elite Build	FT	5
+AK-47 | Orbit Mk01	FT	7
+AK-47 | Blue Laminate	FT	8
+AK-47 | Jet Set	FT	4
+AK-47 | Leet Museo	FT	3
+AK-47 | Uncharted	FT	4
+AK-47 | Ice Coaled	FT	6
+AK-47 | Nightwish	FT	11
+AK-47 | Inheritance	FT	18
+AK-47 | Legion of Anubis	FT	11
+AK-47 | Cartel	FT	8
+AK-47 | Black Laminate	FT	5
+AK-47 | Red Laminate	FT	18
+AK-47 | Baroque Purple	FT	6
+AK-47 | Steel Delta	FT	4
+M4A4 | Howl	FT	3500
+M4A4 | Asiimov	FT	38
+M4A4 | The Emperor	FT	25
+M4A4 | Neo-Noir	FT	10
+M4A4 | Desert-Strike	FT	7
+M4A4 | Buzz Kill	FT	6
+M4A4 | Griffin	FT	4
+M4A4 | Daybreak	FT	12
+M4A4 | Hellfire	FT	5
+M4A4 | Poseidon	FT	110
+M4A4 | Radiation Hazard	FT	3.5
+M4A4 | Evil Daimyo	FT	3
+M4A4 | Zirka	FT	2
+M4A4 | Cyber Security	FT	5
+M4A4 | The Battlestar	FT	5
+M4A4 | Bullet Rain	FT	6
+M4A4 | X-Ray	FT	3.5
+M4A4 | Spider Lily	FT	4
+M4A1-S | Hyper Beast	FT	25
+M4A1-S | Printstream	FT	40
+M4A1-S | Cyrex	FT	7
+M4A1-S | Golden Coil	FT	35
+M4A1-S | Decimator	FT	12
+M4A1-S | Chantico's Fire	FT	10
+M4A1-S | Hot Rod	FN	130
+M4A1-S | Guardian	FT	4
+M4A1-S | Atomic Alloy	FT	12
+M4A1-S | Mecha Industries	FT	8
+M4A1-S | Player Two	FT	8
+M4A1-S | Leaded Glass	FT	4
+M4A1-S | Imminent Danger	FT	5
+M4A1-S | Dark Water	FT	4
+M4A1-S | Welcome to the Jungle	FT	45
+M4A1-S | Fizzy POP	FT	12
+M4A1-S | Briefing	FT	3
+M4A1-S | Basilisk	FT	5
+AWP | Dragon Lore	FT	2500
+AWP | Asiimov	FT	32
+AWP | Hyper Beast	FT	22
+AWP | Neo-Noir	FT	18
+AWP | Lightning Strike	FN	60
+AWP | Redline	FT	14
+AWP | Containment Breach	FT	50
+AWP | Fade	FN	950
+AWP | Atheris	FT	3.5
+AWP | Man-o'-war	FT	8
+AWP | Graphite	FN	100
+AWP | BOOM	FT	16
+AWP | Corticera	FT	4
+AWP | Electric Hive	FT	5
+AWP | Elite Build	FT	4
+AWP | Pit Viper	FT	1
+AWP | Sun in Leo	FT	1
+AWP | Phobos	FT	3
+AWP | Mortis	FT	6
+AWP | Oni Taiji	FT	8
+AWP | Wildfire	FT	25
+AWP | Silk Tiger	FT	4
+AWP | Capillary	FT	2.5
+AWP | Duality	FT	6
+AWP | Exoskeleton	FT	4
+AWP | The Prince	FT	100
+AWP | Medusa	FT	600
+Desert Eagle | Blaze	FN	450
+Desert Eagle | Printstream	FT	15
+Desert Eagle | Kumicho Dragon	FT	11
+Desert Eagle | Code Red	FT	25
+Desert Eagle | Conspiracy	FT	10
+Desert Eagle | Light Rail	FT	4
+Desert Eagle | Sunset Storm 壱	FT	10
+Desert Eagle | Ocean Drive	FT	5
+Desert Eagle | Directive	FT	3
+Desert Eagle | Mecha Industries	FT	4
+Desert Eagle | Cobalt Disruption	FT	12
+Desert Eagle | Midnight Storm	FT	2
+Desert Eagle | Heirloom	FT	6
+Desert Eagle | Meteorite	FT	5
+Desert Eagle | Naga	FT	3
+Desert Eagle | Pilot	FT	2
+Desert Eagle | Urban DDPAT	FT	0.5
+USP-S | Kill Confirmed	FT	55
+USP-S | Neo-Noir	FT	10
+USP-S | Orion	FT	8
+USP-S | Caiman	FT	8
+USP-S | Cortex	FT	4
+USP-S | Cyrex	FT	3
+USP-S | Guardian	FT	4
+USP-S | Overgrowth	FT	3
+USP-S | Torque	FT	2
+USP-S | Blueprint	FT	8
+USP-S | Ticket to Hell	FT	3
+USP-S | The Traitor	FT	8
+USP-S | Road Rash	FT	3
+USP-S | Serum	FT	3
+USP-S | Stainless	FT	2
+USP-S | Lead Conduit	FT	4
+Glock-18 | Fade	FN	650
+Glock-18 | Water Elemental	FT	4
+Glock-18 | Neo-Noir	FT	5
+Glock-18 | Vogue	FT	3
+Glock-18 | Bullet Queen	FT	45
+Glock-18 | Wasteland Rebel	FT	9
+Glock-18 | Twilight Galaxy	FT	5
+Glock-18 | Royal Legion	FT	3
+Glock-18 | Weasel	FT	4
+Glock-18 | Steel Disruption	FT	2
+Glock-18 | Moonrise	FT	3
+Glock-18 | Candy Apple	FT	1
+Glock-18 | Grinder	FT	2
+Glock-18 | Snack Attack	FT	6
+Glock-18 | Ironwork	FT	2
+Glock-18 | Brass	FT	3
+P250 | Asiimov	FT	6
+P250 | Sand Dune	FT	0.2
+P250 | Muertos	FT	3
+P250 | Supernova	FT	2
+P250 | Franklin	FT	10
+P250 | Mehndi	FT	4
+P250 | See Ya Later	FT	4
+P250 | Cartel	FT	3
+P250 | Undertow	FT	4
+P250 | Ripple	FT	1
+P250 | Nevermore	FT	3
+P250 | Wingshot	FT	2
+P250 | Bone Mask	FT	0.5
+P250 | Valence	FT	2
+P250 | Iron Clad	FT	0.5
+Five-SeveN | Hyper Beast	FT	9
+Five-SeveN | Monkey Business	FT	4
+Five-SeveN | Angry Mob	FT	3
+Five-SeveN | Case Hardened	FT	8
+Five-SeveN | Fowl Play	FT	3
+Five-SeveN | Neon Kimono	FT	2
+Five-SeveN | Copper Galaxy	FT	4
+Five-SeveN | Triumvirate	FT	4
+Five-SeveN | Retrobution	FT	3
+Five-SeveN | Violent Daimyo	FT	3
+Tec-9 | Fuel Injector	FT	3
+Tec-9 | Nuclear Threat	FT	35
+Tec-9 | Isaac	FT	1
+Tec-9 | Avalanche	FT	1
+Tec-9 | Titanium Bit	FT	1
+Tec-9 | Decimator	FT	2
+Tec-9 | Bamboozle	FT	2
+Tec-9 | Toxic	FT	0.5
+Tec-9 | Ice Cap	FT	0.5
+Tec-9 | Re-Entry	FT	3
+CZ75-Auto | Victoria	FT	10
+CZ75-Auto | Xiangliu	FT	5
+CZ75-Auto | Tigris	FT	2
+CZ75-Auto | Tuxedo	FT	1
+CZ75-Auto | Pole Position	FT	2
+CZ75-Auto | Red Astor	FT	2
+CZ75-Auto | Yellow Jacket	FT	2
+CZ75-Auto | Poison Dart	FT	1
+CZ75-Auto | Hexane	FT	1
+R8 Revolver | Fade	FN	35
+R8 Revolver | Bone Mask	FT	0.5
+R8 Revolver | Skull Crusher	FT	2
+R8 Revolver | Llama Cannon	FT	4
+R8 Revolver | Amber Fade	FN	12
+R8 Revolver | Crimson Web	FT	3
+R8 Revolver | Reboot	FT	1
+Dual Berettas | Duelist	FT	1
+Dual Berettas | Cobra Strike	FT	3
+Dual Berettas | Dualing Dragons	FT	3
+Dual Berettas | Hemoglobin	FT	2
+Dual Berettas | Panther	FT	0.5
+Dual Berettas | Twin Turbo	FT	1
+Dual Berettas | Marina	FT	1
+Dual Berettas | Retribution	FT	1
+Dual Berettas | Royal Consorts	FT	3
+P2000 | Fire Elemental	FT	5
+P2000 | Ocean Foam	FN	20
+P2000 | Corticera	FT	2
+P2000 | Amber Fade	FT	4
+P2000 | Imperial Dragon	FT	2
+P2000 | Handgun	FT	1
+P2000 | Ivory	FT	0.5
+P2000 | Oceanic	FT	3
+P90 | Asiimov	FT	8
+P90 | Death by Kitty	FT	3
+P90 | Emerald Dragon	FT	12
+P90 | Trigon	FT	4
+P90 | Shapewood	FT	3
+P90 | Elite Build	FT	1.5
+P90 | Chopper	FT	1.5
+P90 | Desert Warfare	FT	4
+MP9 | Hot Rod	FN	25
+MP9 | Rose Iron	FT	0.5
+MP9 | Setting Sun	FT	4
+MP9 | Dart	FT	1
+MP9 | Ruby Poison Dart	FT	1.5
+MP9 | Starlight Protector	FT	3
+MP9 | Food Chain	FT	2
+MAC-10 | Neon Rider	FT	6
+MAC-10 | Fade	FN	18
+MAC-10 | Tatter	FT	1
+MAC-10 | Heat	FT	1
+MAC-10 | Curse	FT	3
+MAC-10 | Oceanic	FT	3
+MAC-10 | Pipe Down	FT	4
+MAC-10 | Last Dive	FT	3
+MAC-10 | Propaganda	FT	1
+MP7 | Nemesis	FT	3
+MP7 | Bloodsport	FT	4
+MP7 | Impire	FT	2
+MP7 | Fade	FN	15
+MP7 | Skulls	FT	4
+MP7 | Special Delivery	FT	2
+MP7 | Ocean Foam	FN	10
+UMP-45 | Primal Saber	FT	4
+UMP-45 | Momentum	FT	2
+UMP-45 | Blaze	FN	15
+UMP-45 | Arctic Wolf	FT	4
+UMP-45 | Moonrise	FT	2
+UMP-45 | Corporal	FT	1
+PP-Bizon | Judgement of Anubis	FT	3
+PP-Bizon | Water Sigil	FT	1
+PP-Bizon | Fuel Rod	FT	1
+PP-Bizon | High Roller	FT	3
+PP-Bizon | Blue Streak	FT	1
+MP5-SD | Phosphor	FT	3
+Galil AR | Chatterbox	FT	8
+Galil AR | Eco	FT	3
+Galil AR | Cerberus	FT	3
+Galil AR | Sugar Rush	FT	3
+Galil AR | Stone Cold	FT	1
+Galil AR | Rocket Pop	FT	1
+FAMAS | Roll Cage	FT	2
+FAMAS | Djinn	FT	3
+FAMAS | Mecha Industries	FT	3
+FAMAS | Afterimage	FT	3
+FAMAS | Commemoration	FT	3
+FAMAS | Neural Net	FT	2
+FAMAS | Survivor Z	FT	3
+FAMAS | Pulse	FT	1
+SG 553 | Cyrex	FT	3
+SG 553 | Integrale	FT	2
+SG 553 | Triarch	FT	2
+SG 553 | Tiger Moth	FT	4
+SG 553 | Pulse	FT	2
+SG 553 | Danger Close	FT	2
+AUG | Chameleon	FT	4
+AUG | Bengal Tiger	FT	4
+AUG | Akihabara Accept	FT	35
+AUG | Torque	FT	3
+AUG | Syd Mead	FT	5
+AUG | Hot Rod	FN	25
+AUG | Stymphalian	FT	4
+AUG | Random Access	FT	2
+SSG 08 | Blood in the Water	FT	18
+SSG 08 | Dragonfire	FT	25
+SSG 08 | Big Iron	FT	2
+SSG 08 | Death's Head	FT	4
+SSG 08 | Abyss	FT	2
+SSG 08 | Ghost Crusader	FT	2
+SSG 08 | Slashed	FT	0.5
+SCAR-20 | Cyrex	FT	2
+SCAR-20 | Cardiac	FT	2
+SCAR-20 | Bloodsport	FT	3
+SCAR-20 | Splash Jam	FT	1
+SCAR-20 | Magna Carta	FT	2
+SCAR-20 | Crimson Web	FT	3
+G3SG1 | Flux	FT	2
+G3SG1 | Orange Kimono	FT	2
+G3SG1 | Demeter	FT	3
+G3SG1 | The Executioner	FT	3
+G3SG1 | Scavenger	FT	1
+G3SG1 | Azure Zebra	FT	0.5
+Nova | Candy Apple	FN	0.6
+Nova | Hyper Beast	FT	4
+Nova | Antique	FT	2
+Nova | Koi	FT	1
+Nova | Gila	FT	2
+Nova | Predator	FT	0.5
+Nova | Sand Dune	FT	0.1
+XM1014 | Tranquility	FT	3
+XM1014 | Heaven Guard	FT	2
+XM1014 | Incinegator	FT	1
+XM1014 | Ziggy	FT	2
+XM1014 | Quicksilver	FT	3
+XM1014 | Teclu Burner	FT	2
+XM1014 | Blaze Orange	FT	2
+XM1014 | Scumbria	FT	0.5
+MAG-7 | Bulldozer	FT	1
+MAG-7 | Heat	FT	2
+MAG-7 | Memento	FT	1
+MAG-7 | Cobalt Core	FT	1
+MAG-7 | SWAG-7	FT	3
+MAG-7 | Praetorian	FT	1
+Sawed-Off | The Kraken	FT	4
+Sawed-Off | Wasteland Princess	FT	3
+Sawed-Off | Rust Coat	FT	1
+Sawed-Off | Origami	FT	1
+Sawed-Off | Yorick	FT	3
+Sawed-Off | Highwayman	FT	1
+M249 | Nebula Crusader	FT	4
+M249 | Emerald Poison Dart	FT	2
+M249 | Magma	FT	2
+M249 | System Lock	FT	1
+M249 | Impact Drill	FT	1
+Negev | Power Loader	FT	1
+Negev | Bratatat	FT	1
+Negev | Man-o'-war	FT	1
+Negev | Loudmouth	FT	1
+★ Karambit | Doppler	FN	700
+★ Butterfly Knife | Fade	FN	1500
+★ M9 Bayonet | Doppler	FN	650
+★ Karambit | Fade	FN	1600
+★ Karambit | Tiger Tooth	FN	800
+★ Butterfly Knife | Doppler	FN	1100
+★ Bayonet | Doppler	FN	330
+★ Flip Knife | Doppler	FN	190
+★ Gut Knife | Doppler	FN	100
+★ Huntsman Knife | Doppler	FN	250
+★ Falchion Knife | Doppler	FN	90
+★ Shadow Daggers | Doppler	FN	100
+★ Bowie Knife | Doppler	FN	270
+★ Bayonet | Fade	FN	600
+★ M9 Bayonet | Fade	FN	700
+★ Flip Knife | Fade	FN	250
+★ Gut Knife | Fade	FN	130
+★ Karambit | Slaughter	FN	700
+★ Butterfly Knife | Slaughter	FN	800
+★ Butterfly Knife | Tiger Tooth	FN	850
+★ Bayonet | Tiger Tooth	FN	350
+★ M9 Bayonet | Tiger Tooth	FN	450
+★ Karambit | Marble Fade	FN	1100
+★ Bayonet | Marble Fade	FN	450
+★ Karambit | Case Hardened	FT	450
+★ Karambit | Crimson Web	FT	600
+★ Flip Knife | Safari Mesh	FT	40
+★ Gut Knife | Safari Mesh	FT	25
+★ Falchion Knife | Safari Mesh	FT	25
+★ Sport Gloves | Pandora's Box	FT	3000
+★ Sport Gloves | Hedge Maze	FT	1700
+★ Sport Gloves | Vice	FT	1000
+★ Sport Gloves | Superconductor	FT	1200
+★ Specialist Gloves | Crimson Kimono	FT	450
+★ Specialist Gloves | Fade	FT	600
+★ Driver Gloves | King Snake	FT	500
+★ Driver Gloves | Imperial Plaid	FT	350
+★ Driver Gloves | Convoy	FT	90
+★ Moto Gloves | Spearmint	FT	300
+★ Moto Gloves | Eclipse	FT	120
+★ Moto Gloves | Boom!	FT	100
+★ Hand Wraps | Cobalt Skulls	FT	350
+★ Hand Wraps | CAUTION!	FT	90
+★ Hand Wraps | Spruce DDPAT	FT	40
+★ Bloodhound Gloves | Charred	FT	120
+★ Bloodhound Gloves | Snakebite	FT	150

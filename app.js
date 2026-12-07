@@ -178,11 +178,13 @@
   const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
   /* ---------- Zustand ---------- */
+  const hooks = { lock: null, next: null, brand: null };
   let deck = [], round = 0, total = 0, history = [], phase = "intro", current = null, guess = 0;
   const setPhase = p => { phase = p; document.body.dataset.phase = p; };
   const preload = s => { if (s) { const i = new Image(); i.referrerPolicy = "no-referrer"; i.src = s.img; } };
+  const SCREENS = ["intro", "game", "end", "mpMenu", "lobby", "mpEnd"];
   const show = name => {
-    for (const k of ["intro", "game", "end"]) el[k].hidden = k !== name;
+    for (const k of SCREENS) { const n = $(k); if (n) n.hidden = k !== name; }
     el.hud.hidden = name !== "game";
     window.scrollTo({ top: 0 });
   };
@@ -209,7 +211,7 @@
 
   /* ---------- Start ---------- */
   function renderIntro() {
-    const pool = window.SKINS.filter(s => !s.knife && s.p >= 20);
+    const pool = window.SKINS.filter(s => s.k === "gun" && s.p >= 20);
     const pick = shuffle(pool.slice()).slice(0, 3);
     el.introArt.innerHTML = pick.map(s => `<div class="art" style="--c:${s.c}"><img src="${s.img}" alt="" referrerpolicy="no-referrer" decoding="async"></div>`).join("");
     const names = shuffle(window.SKINS.map(s => `${s.w} ${s.s}`)).slice(0, 12);
@@ -234,16 +236,17 @@
   }
 
   /* ---------- Runde ---------- */
-  function nextRound() {
-    current = deck[round]; setPhase("guess");
-    el.roundNum.textContent = String(round + 1).padStart(2, "0");
-    [...el.pips.children].forEach((li, i) => li.classList.toggle("now", i === round));
+  function nextRound() { setupRound(deck[round], round, deck[round + 1]); }
+  function setupRound(skin, rIdx, upcoming) {
+    current = skin; setPhase("guess");
+    el.roundNum.textContent = String(rIdx + 1).padStart(2, "0");
+    [...el.pips.children].forEach((li, i) => li.classList.toggle("now", i === rIdx));
 
     el.stage.style.setProperty("--rc", current.c);
     el.ghost.textContent = current.w;
     el.ghost.style.setProperty("--gs", Math.max(80, Math.min(250, (el.stage.clientWidth * .9) / (current.w.length * .43))) + "px");
-    el.weapon.textContent = current.knife ? "★ " + current.w : current.w;
-    el.rarityTag.textContent = current.knife ? "Messer" : current.r;
+    el.weapon.textContent = current.k !== "gun" ? "★ " + current.w : current.w;
+    el.rarityTag.textContent = current.k === "knife" ? "Messer" : current.k === "glove" ? "Handschuhe" : current.r;
     el.skinName.textContent = current.s;
     const wi = WEARS.indexOf(current.wear);
     [...el.wearBar.children].forEach((i, k) => { i.className = k === wi ? "on" : ""; });
@@ -255,7 +258,7 @@
     el.img.onerror = () => { el.img.hidden = true; el.fallback.hidden = false; };
     el.img.alt = `${current.w} | ${current.s} (${current.wear})`;
     el.img.src = current.img;
-    preload(deck[round + 1]);
+    preload(upcoming);
 
     el.slider.disabled = false; el.slider.value = 500; lastTickV = 500;
     el.track.classList.remove("revealed");
@@ -408,7 +411,7 @@
       const tier = tierOf(h.pts);
       return `<li style="--i:${i};--c:var(${tier[2]})">
         <img src="${h.skin.img}" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="rc-name"><b>${h.skin.knife ? "★ " : ""}${h.skin.w} | ${h.skin.s}</b><span>${eur(h.guess)} → ${eur(h.skin.p)}</span></div>
+        <div class="rc-name"><b>${h.skin.k !== "gun" ? "★ " : ""}${h.skin.w} | ${h.skin.s}</b><span>${eur(h.guess)} → ${eur(h.skin.p)}</span></div>
         <div class="rc-pts">${int(h.pts)}</div></li>`;
     }).join("");
     show("end"); restart(el.end, "go");
@@ -462,21 +465,31 @@
   /* ---------- Events ---------- */
   el.slider.addEventListener("input", () => setGuessFromSlider(true));
   el.startBtn.addEventListener("click", start);
-  el.lockBtn.addEventListener("click", lock);
-  el.nextBtn.addEventListener("click", advance);
+  $("mpBtn").addEventListener("click", () => window.SC.mp && window.SC.mp.open());
+  el.lockBtn.addEventListener("click", () => (hooks.lock || lock)());
+  el.nextBtn.addEventListener("click", () => (hooks.next || advance)());
   el.againBtn.addEventListener("click", start);
   el.copyBtn.addEventListener("click", copyResult);
-  el.brand.addEventListener("click", () => { if (phase === "guess" || phase === "reveal" || phase === "end") wipe(async () => renderIntro()); });
+  el.brand.addEventListener("click", () => { if (hooks.brand) return hooks.brand(); if (phase === "guess" || phase === "reveal" || phase === "end") wipe(async () => renderIntro()); });
   el.soundBtn.addEventListener("click", () => { Sound.on = !Sound.on; store.set("sound", Sound.on ? "1" : "0"); syncSoundBtn(); Sound.click(); });
   el.reelLayer.addEventListener("click", () => reelSkip && reelSkip());
   document.addEventListener("keydown", e => {
     if (reelSkip && (e.key === " " || e.key === "Enter" || e.key === "Escape")) { e.preventDefault(); reelSkip(); return; }
     if (e.key !== "Enter" || e.target.closest("button")) return;
-    if (phase === "guess") { e.preventDefault(); lock(); }
-    else if (phase === "reveal") { e.preventDefault(); advance(); }
+    if (phase === "guess") { e.preventDefault(); (hooks.lock || lock)(); }
+    else if (phase === "reveal") { e.preventDefault(); (hooks.next || advance)(); }
     else if (phase === "intro") { e.preventDefault(); start(); }
   });
 
   syncSoundBtn();
   renderIntro();
+
+  /* ---------- Schnittstelle für den Multiplayer-Modus (mp.js) ---------- */
+  window.SC = {
+    el, odo, Sound, reduce, $, sleep, raf, eur, int, num, toPrice, toT, snap, score, tierOf, TIERS, cssVar, priceColor,
+    shake, flash, wipe, burst, show, setPhase, restart, store, shuffle, hooks, preload, renderIntro, setGuessFromSlider,
+    setupRound, runReel,
+    get phase() { return phase; }, get current() { return current; }, get guess() { return guess; },
+    mp: null,
+  };
 })();
