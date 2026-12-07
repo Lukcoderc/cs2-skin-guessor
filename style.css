@@ -442,23 +442,32 @@ body.shake main,body.shake .top{animation:shake .5s linear both}
 .timer.low #timerText{color:var(--bad);animation:blink .5s steps(2) infinite}
 #timerText{font:900 1.6rem/1 var(--disp);min-width:3.2ch;text-align:right}
 
-/* Pins & Rundenranking */
-.track.mp{height:192px}
-.track.mp .ticks{top:160px}
-.pins .pin{position:absolute;left:calc(var(--th)/2 + (100% - var(--th))*var(--t));top:calc(94px + var(--row)*30px);transform:translateX(-50%);
-  width:28px;height:28px;display:grid;place-items:center;background:var(--pc);color:var(--ink);font:900 1rem/1 var(--disp);border:3px solid var(--ink);
-  animation:pindrop .5s var(--slam) both;animation-delay:calc(var(--i)*110ms + .3s)}
-.pins .pin::before{content:"";position:absolute;left:50%;bottom:100%;margin-left:-2px;width:4px;height:calc(var(--row)*30px + 6px);background:var(--pc)}
-.pin.me{box-shadow:0 0 0 3px var(--paper)}
-@keyframes pindrop{from{opacity:0;transform:translate(-50%,-40px) scale(1.4)}to{opacity:1;transform:translateX(-50%)}}
-.rrank{list-style:none;padding:0;display:grid;gap:6px}
-.rrank li{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;align-items:center;gap:12px;background:var(--ink);padding:7px 12px 5px;border-left:6px solid var(--pc);
-  animation:ticket .45s var(--slam) both;animation-delay:calc(var(--i)*90ms)}
-.rrank li.me{box-shadow:0 0 0 3px var(--sand)}
-.rrank .pos{font:900 1.3rem/1 var(--disp);color:var(--sand)}
-.rrank b{font:800 1.2rem/1 var(--disp);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rrank .g{font:600 .78rem var(--mono);opacity:.7}
-.rrank .p{font:900 1.5rem/1 var(--disp);color:var(--c)}
+/* Abstands-Auswertung */
+.rrank{list-style:none;padding:0;display:grid;gap:8px}
+.rrank li{background:var(--ink);padding:9px 14px 10px;border-left:8px solid var(--pc);display:grid;gap:8px;
+  animation:rowin .5s var(--slam) both;animation-delay:var(--d)}
+@keyframes rowin{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+.rrank li.me{box-shadow:0 0 0 3px var(--paper)}
+.rrank li.first{background:oklch(0.27 0.09 265);box-shadow:0 0 0 3px var(--sand)}
+.rrank li.first.me{box-shadow:0 0 0 3px var(--sand),0 0 0 6px var(--paper)}
+.rr-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:baseline;gap:12px}
+.rrank .pos{font:900 1.4rem/1 var(--disp);color:var(--sand);min-width:1.4em}
+.rrank li.first .pos::before{content:"★";margin-right:4px;font-size:1.1rem}
+.rrank b{font:800 1.3rem/1 var(--disp);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rrank .dl{font:700 .9rem/1 var(--mono);opacity:.85;white-space:nowrap}
+.rrank .p{font:900 1.6rem/1 var(--disp);color:var(--c);min-width:2.4ch;text-align:right}
+.lane{position:relative;height:20px;margin:0 10px}
+.lane::before{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:2px;margin-top:-1px;background:oklch(0.96 0.02 92 / .14)}
+.lane .bar{position:absolute;top:5px;height:10px;left:calc(var(--lo)*100%);width:calc((var(--hi) - var(--lo))*100%);background:var(--pc);
+  transform-origin:var(--org);animation:stretch .7s var(--out) both;animation-delay:calc(var(--d) + .25s)}
+.lane .aline{position:absolute;left:calc(var(--a)*100%);top:-5px;bottom:-5px;width:4px;margin-left:-2px;background:var(--paper);z-index:1}
+.lane .pin{position:absolute;left:calc(var(--x)*100%);top:0;width:20px;height:20px;margin-left:-10px;z-index:2;display:grid;place-items:center;
+  background:var(--pc);border:3px solid var(--ink);color:var(--ink);font:900 .7rem/1 var(--disp);
+  animation:pinpop .45s var(--slam) both;animation-delay:calc(var(--d) + .55s)}
+.rrank li.first .pin{box-shadow:0 0 0 2px var(--sand)}
+@keyframes pinpop{from{opacity:0;transform:scale(2.4)}to{opacity:1;transform:none}}
+.rr-cap{display:flex;justify-content:space-between;gap:10px;font:600 .68rem/1.3 var(--mono);opacity:.65;margin-top:-2px}
+.rr-cap span:nth-child(2){text-align:center;flex:1}
 
 /* Mehrspieler-Ende */
 .mpend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,80px);padding-block:clamp(10px,3vw,40px);align-items:start}

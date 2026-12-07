@@ -4,7 +4,7 @@
   "use strict";
   const SC = window.SC;
   if (!SC) return;
-  const { el, odo, Sound, $, sleep, eur, int, score, tierOf, toT, cssVar, burst, shake, flash, wipe, show, setPhase, restart, store, shuffle, hooks, reduce } = SC;
+  const { el, odo, Sound, $, sleep, eur, int, score, tierOf, toT, snap, cssVar, burst, shake, flash, wipe, show, setPhase, restart, store, shuffle, hooks, reduce } = SC;
 
   const PREFIX = "scguess-cs2-";
   const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -15,7 +15,7 @@
     name: $("nameInput"), code: $("codeInput"), create: $("createBtn"), join: $("joinBtn"), msg: $("mpMsg"), back: $("mpBack"), form: $("mpForm"),
     lobbyCode: $("lobbyCode"), lobbyRole: $("lobbyRole"), lobbyHint: $("lobbyHint"), copyLink: $("copyLink"), players: $("players"), plCount: $("plCount"),
     segRounds: $("segRounds"), segTimer: $("segTimer"), startMp: $("startMpBtn"), lobbyMsg: $("lobbyMsg"), leave: $("leaveBtn"),
-    timer: $("timer"), timerFill: $("timerFill"), timerText: $("timerText"), pins: $("pins"), rrank: $("rrank"),
+    timer: $("timer"), timerFill: $("timerFill"), timerText: $("timerText"), rrank: $("rrank"), rrCap: $("rrCap"),
     winnerName: $("winnerName"), winnerOdo: $("winnerOdo"), youPlace: $("youPlace"), standings: $("standings"), backLobby: $("backLobbyBtn"), leaveEnd: $("leaveEndBtn"),
   };
   const winOdo = new (odo.final.constructor)(ui.winnerOdo);
@@ -286,8 +286,8 @@
   /* ---------- Spiel ---------- */
   function resetGameUi() {
     stopTimer();
-    ui.board.hidden = true; ui.timer.hidden = true; ui.rrank.hidden = true; ui.rrank.innerHTML = ""; ui.pins.innerHTML = "";
-    el.track.classList.remove("mp", "revealed"); el.nextBtn.disabled = false;
+    ui.board.hidden = true; ui.timer.hidden = true; ui.rrank.hidden = true; ui.rrank.innerHTML = ""; ui.rrCap.hidden = true;
+    el.track.classList.remove("revealed"); el.nextBtn.disabled = false;
   }
   async function onStart(m) {
     M.deck = m.deck; M.settings = m.settings; M.round = 0; M.inGame = true; M.myTotal = 0;
@@ -308,8 +308,7 @@
     M.lockedMe = false; M.canReady = false; M.resolved = false;
     SC.setupRound(skin, r, window.SKINS[M.deck[r + 1]]);
     setPhase("guess");
-    ui.board.hidden = false; ui.rrank.hidden = true; ui.rrank.innerHTML = ""; ui.pins.innerHTML = "";
-    el.track.classList.remove("mp");
+    ui.board.hidden = false; ui.rrank.hidden = true; ui.rrank.innerHTML = ""; ui.rrCap.hidden = true;
     el.nextBtn.disabled = false; el.hint.textContent = "← → fein · Bild↑↓ grob · Enter festlegen";
     renderBoard();
     if (M.settings.timer > 0) startTimer(M.settings.timer); else ui.timer.hidden = true;
@@ -366,8 +365,7 @@
     el.track.style.setProperty("--a", ta); el.track.style.setProperty("--lo", Math.min(t, ta)); el.track.style.setProperty("--hi", Math.max(t, ta));
     el.track.style.setProperty("--origin", actual > g ? "left" : "right"); el.track.style.setProperty("--tone", tone);
     el.flagPrice.textContent = eur(actual);
-    el.track.classList.add("mp", "revealed");
-    renderPins(m.results);
+    el.track.classList.add("revealed");
 
     el.hint.hidden = true; el.result.hidden = false; el.result.style.setProperty("--tone", tone);
     restart(el.result, "go"); el.stampText.textContent = me.g == null ? "Keine Zeit" : tier[1];
@@ -384,7 +382,7 @@
     const sr = el.stamp.getBoundingClientRect();
     if (pts >= 800) burst(sr.left + sr.width / 2, sr.top + sr.height / 2, pts >= 950 ? 140 : 80, [cssVar(tier[2]), "#f2d16b", "#ffffff", "#1b3a78"], pts >= 950 ? 1.2 : 1);
     odo.score.set(String(pts), { dur: 1.1, stagger: 110 });
-    renderRoundRank(m.results);
+    renderRoundRank(m.results, actual);
 
     const pip = el.pips.children[M.round];
     if (pip) { pip.classList.remove("now"); pip.classList.add("done"); pip.style.setProperty("--c", tone); }
@@ -406,21 +404,33 @@
     el.nextBtn.focus({ preventScroll: true });
   }
 
-  function renderPins(results) {
-    const rows = [[], [], []];
-    const sorted = [...results].filter(x => x.g != null).sort((a, b) => a.g - b.g);
-    ui.pins.innerHTML = sorted.map((x, i) => {
-      const t = toT(x.g);
-      let row = rows.findIndex(r => r.every(v => Math.abs(v - t) > .055)); if (row < 0) row = i % 3;
-      rows[row].push(t);
-      return `<div class="pin${x.id === M.me.id ? " me" : ""}" style="--t:${t};--row:${row};--i:${i};--pc:${x.color}" title="${esc(x.name)}: ${eur(x.g)}">${esc((x.name[0] || "?").toUpperCase())}</div>`;
-    }).join("");
-  }
-  function renderRoundRank(results) {
-    const sorted = [...results].sort((a, b) => b.pts - a.pts);
+  /* Abstands-Auswertung: pro Spieler eine Zeile mit Balken vom Marktpreis (weiße Linie) bis zum Tipp.
+     Die Skala ist auf den Bereich der Tipps gezoomt, damit auch knappe Unterschiede sichtbar werden.
+     Sortiert vom Nächsten zum Entferntesten. */
+  function renderRoundRank(results, actual) {
+    const ta = toT(actual), withG = results.filter(x => x.g != null);
+    const ts = withG.map(x => toT(x.g)).concat(ta);
+    let lo = Math.min(...ts), hi = Math.max(...ts);
+    if (hi - lo < .06) { const c = (hi + lo) / 2; lo = c - .03; hi = c + .03; }
+    const pad = (hi - lo) * .12; lo -= pad; hi += pad;
+    const X = t => Math.min(1, Math.max(0, (t - lo) / (hi - lo)));
+    const sorted = [...results].sort((a, b) => b.pts - a.pts || (a.g == null) - (b.g == null));
+    const n = sorted.length, A = X(ta);
     ui.rrank.hidden = false;
-    ui.rrank.innerHTML = sorted.map((x, i) => `<li class="${x.id === M.me.id ? "me" : ""}" style="--i:${i};--pc:${x.color};--c:var(${tierOf(x.pts)[2]})">
-      <span class="pos">${i + 1}.</span><b>${esc(x.name)}</b><span class="g">${x.g == null ? "—" : eur(x.g)}</span><span class="p">+${int(x.pts)}</span></li>`).join("");
+    ui.rrank.innerHTML = sorted.map((x, i) => {
+      const place = sorted.filter(q => q.pts > x.pts).length + 1;
+      const tg = x.g == null ? null : X(toT(x.g));
+      const ratio = x.g == null ? 0 : x.g / actual;
+      const delta = x.g == null ? "kein Tipp" : Math.abs(ratio - 1) <= .005 ? "exakt" : ratio >= 11 ? `×${int(ratio)}` : ratio > 1 ? `+${Math.round((ratio - 1) * 100)} %` : `−${Math.round((1 - ratio) * 100)} %`;
+      const dist = x.g == null ? "" : `${eur(Math.abs(x.g - actual))} ${x.g > actual ? "zu hoch" : "zu niedrig"}`;
+      return `<li class="${x.id === M.me.id ? "me " : ""}${place === 1 ? "first" : ""}" style="--i:${i};--d:${(n - 1 - i) * 170}ms;--pc:${x.color};--c:var(${tierOf(x.pts)[2]});--a:${A};--lo:${tg == null ? A : Math.min(A, tg)};--hi:${tg == null ? A : Math.max(A, tg)};--x:${tg ?? A};--org:${tg != null && tg < A ? "right" : "left"}">
+        <div class="rr-top"><span class="pos">${place}.</span><b>${esc(x.name)}</b><span class="dl" title="${esc(dist)}">${delta}</span><span class="p">+${int(x.pts)}</span></div>
+        <div class="lane" title="${x.g == null ? "" : esc(x.name + ": " + eur(x.g))}"><i class="bar"></i><i class="aline"></i>${tg == null ? "" : `<i class="pin">${esc((x.name[0] || "?").toUpperCase())}</i>`}</div></li>`;
+    }).join("");
+    const pl = eur(snap(SC.toPrice(Math.max(0, lo) * 1000))), pr = eur(snap(SC.toPrice(Math.min(1, hi) * 1000)));
+    ui.rrCap.hidden = false;
+    ui.rrCap.innerHTML = `<span>${pl}</span><span>Marktpreis = weiße Linie · Balken = Abstand</span><span>${pr}</span>`;
+    if (!reduce) setTimeout(() => Sound.tick(1), n * 170 + 200);
   }
 
   function mpReady() {

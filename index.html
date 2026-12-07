@@ -87,7 +87,6 @@
 
       <div class="track" id="track" style="--g:.5;--a:.5;--lo:.5;--hi:.5">
         <div class="rail"><div class="fill"></div><div class="span" id="span"></div></div>
-        <div class="pins" id="pins" aria-hidden="true"></div>
         <div class="flag" id="flag"><span id="flagPrice"></span></div>
         <input id="slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Dein Preis-Tipp in Euro">
         <div class="ticks" id="ticks" aria-hidden="true"></div>
@@ -102,7 +101,8 @@
         </div>
       </div>
 
-      <ol class="rrank" id="rrank" hidden aria-label="Rundenwertung"></ol>
+      <ol class="rrank" id="rrank" hidden aria-label="Wer lag am nächsten?"></ol>
+      <p class="rr-cap" id="rrCap" hidden></p>
 
       <div class="actions">
         <button class="btn" id="lockBtn" type="button"><span>Tipp festlegen</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></button>
