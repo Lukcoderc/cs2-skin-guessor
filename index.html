@@ -52,6 +52,7 @@
       <div class="intro-actions">
         <button class="btn" id="startBtn" type="button"><span>Solo spielen</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2"/></svg></button>
         <button class="btn alt" id="mpBtn" type="button"><span>Multiplayer</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="8" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.8" fill="currentColor"/><path d="M1.5 20c0-4 3-6.4 6.5-6.4s6.5 2.4 6.5 6.4zM15 14.4c.7-.3 1.4-.4 2-.4 3.3 0 5.5 2.1 5.5 5.6H16.6" fill="currentColor"/></svg></button>
+        <button class="opt" id="expBtn" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Nur teure Skins <em>ab 50 €</em></span></button>
         <p class="best" id="bestLine" hidden><span class="label">Highscore</span><b id="bestNum">0</b></p>
       </div>
     </div>
@@ -163,6 +164,8 @@
       <div class="settings" id="settings">
         <div class="set"><span class="label">Runden</span>
           <div class="seg" id="segRounds" role="radiogroup" aria-label="Runden"><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="15">15</button><button type="button" data-v="20">20</button></div></div>
+        <div class="set"><span class="label">Skins · teuer ab 50 €</span>
+          <div class="seg" id="segSkins" role="radiogroup" aria-label="Skins"><button type="button" data-v="0">Alle</button><button type="button" data-v="1">Nur teure</button></div></div>
         <div class="set"><span class="label">Zeit pro Runde</span>
           <div class="seg" id="segTimer" role="radiogroup" aria-label="Zeit pro Runde"><button type="button" data-v="0">Aus</button><button type="button" data-v="20">20 s</button><button type="button" data-v="30">30 s</button><button type="button" data-v="45">45 s</button></div></div>
       </div>

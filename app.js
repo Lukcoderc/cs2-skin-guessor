@@ -11,7 +11,7 @@
   const el = {
     intro: $("intro"), game: $("game"), end: $("end"), hud: $("hud"), main: $("main"),
     pips: $("pips"), roundNum: $("roundNum"), totalBox: $("totalBox"),
-    startBtn: $("startBtn"), bestLine: $("bestLine"), bestNum: $("bestNum"), introArt: $("introArt"), introTitle: $("introTitle"),
+    startBtn: $("startBtn"), expBtn: $("expBtn"), bestLine: $("bestLine"), bestNum: $("bestNum"), introArt: $("introArt"), introTitle: $("introTitle"),
     tapeA: $("tapeA"), tapeB: $("tapeB"),
     stage: $("stage"), stageImg: $("stageImg"), img: $("skinImg"), fallback: $("imgFallback"), ghost: $("ghost"),
     weapon: $("weapon"), skinName: $("skinName"), rarityTag: $("rarityTag"), wearBar: $("wearBar"), wearName: $("wearName"),
@@ -179,7 +179,13 @@
 
   /* ---------- Deck: je Runde eine andere Seltenheitsstufe, jeder Skin nur einmal ---------- */
   const bucketOf = s => (s.k !== "gun" || s.r === "Contraband") ? "special" : s.r;
-  function pickDeck(n) {
+  const EXP_MIN = 50;                                // „teuer“ = Variante ab 50 €
+  function pickDeck(n, expensive) {
+    if (expensive) {                                 // nur teure Skins: jeder Skin einmal, zufällige teure Abnutzung
+      const m = new Map();
+      window.SKINS.forEach((s, i) => { if (s.p >= EXP_MIN) { if (!m.has(s.key)) m.set(s.key, []); m.get(s.key).push(i); } });
+      return shuffle([...m.keys()]).slice(0, n).map(k => { const vs = m.get(k); return vs[Math.random() * vs.length | 0]; });
+    }
     const buckets = new Map();                       // Stufe -> Map(skin-key -> Indizes der Abnutzungsvarianten)
     window.SKINS.forEach((s, i) => {
       const b = bucketOf(s); if (!buckets.has(b)) buckets.set(b, new Map());
@@ -189,9 +195,9 @@
     let order = [];
     while (out.length < n) {
       if (!order.length) order = shuffle([...buckets.keys()]);   // jede Runde-Gruppe enthält alle Stufen
-      const m = buckets.get(order.pop());
+      const bk = order.pop(), m = buckets.get(bk); if (!m) continue;
       const keys = [...m.keys()].filter(k => !used.has(k));
-      if (!keys.length) continue;
+      if (!keys.length) { buckets.delete(bk); if (!buckets.size) break; continue; }
       const key = keys[Math.random() * keys.length | 0], vs = m.get(key);
       used.add(key); out.push(vs[Math.random() * vs.length | 0]);
     }
@@ -231,6 +237,8 @@
   }
 
   /* ---------- Start ---------- */
+  let expOn = store.get("exp", "0") === "1";
+  const syncExp = () => { el.expBtn.setAttribute("aria-pressed", String(expOn)); };
   function renderIntro() {
     const pool = window.SKINS.filter(s => s.k === "gun" && s.p >= 20);
     const pick = shuffle(pool.slice()).slice(0, 3);
@@ -241,6 +249,7 @@
     [...el.introTitle.querySelectorAll(".w")].forEach((w, i) => w.style.setProperty("--i", i));
     const b = +store.get("best", 0);
     el.bestLine.hidden = !b; $("bestNum").textContent = int(b);
+    syncExp();
     show("intro"); setPhase("intro");
     if (!reduce) setTimeout(() => { if (phase === "intro") shake(9); }, 1050);
   }
@@ -249,7 +258,7 @@
     if (phase !== "intro" && phase !== "end") return;
     Sound.ensure(); Sound.click();
     setPhase("busy");
-    deck = pickDeck(ROUNDS).map(i => window.SKINS[i]);
+    deck = pickDeck(ROUNDS, expOn).map(i => window.SKINS[i]);
     round = 0; total = 0; history = [];
     el.pips.innerHTML = deck.map(() => "<li></li>").join("");
     odo.total.set("0", { fromZero: false });
@@ -486,6 +495,7 @@
   /* ---------- Events ---------- */
   el.slider.addEventListener("input", () => setGuessFromSlider(true));
   el.startBtn.addEventListener("click", start);
+  el.expBtn.addEventListener("click", () => { expOn = !expOn; store.set("exp", expOn ? "1" : "0"); syncExp(); Sound.ensure(); Sound.tick(expOn ? .9 : .3); });
   $("mpBtn").addEventListener("click", () => window.SC.mp && window.SC.mp.open());
   el.lockBtn.addEventListener("click", () => (hooks.lock || lock)());
   el.nextBtn.addEventListener("click", () => (hooks.next || advance)());

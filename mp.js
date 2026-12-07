@@ -14,7 +14,7 @@
     menu: $("mpMenu"), lobby: $("lobby"), end: $("mpEnd"), board: $("board"), boardList: $("boardList"),
     name: $("nameInput"), code: $("codeInput"), create: $("createBtn"), join: $("joinBtn"), msg: $("mpMsg"), back: $("mpBack"), form: $("mpForm"),
     lobbyCode: $("lobbyCode"), lobbyRole: $("lobbyRole"), lobbyHint: $("lobbyHint"), copyLink: $("copyLink"), players: $("players"), plCount: $("plCount"),
-    segRounds: $("segRounds"), segTimer: $("segTimer"), startMp: $("startMpBtn"), lobbyMsg: $("lobbyMsg"), leave: $("leaveBtn"),
+    segRounds: $("segRounds"), segSkins: $("segSkins"), segTimer: $("segTimer"), startMp: $("startMpBtn"), lobbyMsg: $("lobbyMsg"), leave: $("leaveBtn"),
     timer: $("timer"), timerFill: $("timerFill"), timerText: $("timerText"), rrank: $("rrank"), rrCap: $("rrCap"),
     winnerName: $("winnerName"), winnerOdo: $("winnerOdo"), youPlace: $("youPlace"), standings: $("standings"), backLobby: $("backLobbyBtn"), leaveEnd: $("leaveEndBtn"),
   };
@@ -26,7 +26,7 @@
   /* ---------- Zustand ---------- */
   const M = {
     active: false, isHost: false, peer: null, conn: null, conns: new Map(), code: "",
-    me: { id: null, name: "" }, players: [], settings: { rounds: 10, timer: 0 },
+    me: { id: null, name: "" }, players: [], settings: { rounds: 10, timer: 0, exp: 0 },
     deck: [], round: 0, inGame: false, locked: new Set(), lockedMe: false, canReady: false,
     guesses: new Map(), ready: new Set(), roundTimer: 0, nextTimer: 0, timerRAF: 0, queue: Promise.resolve(), myTotal: 0, resolved: false,
   };
@@ -89,7 +89,7 @@
       if (!peer) throw { type: "unavailable-id" };
       M.peer = peer; M.isHost = true; M.code = code; M.me = { id: "h", name };
       M.players = [{ id: "h", name, color: COLORS[0], connected: true, total: 0, hist: [] }];
-      M.settings = { rounds: +store.get("rounds", 10), timer: +store.get("timer", 0) };
+      M.settings = { rounds: +store.get("rounds", 10), timer: +store.get("timer", 0), exp: +store.get("exp", 0) };
       peer.on("connection", onIncoming);
       peer.on("disconnected", () => { try { peer.reconnect(); } catch {} });
       peer.on("error", e => setMsg(ui.lobbyMsg, errText(e), true));
@@ -175,7 +175,7 @@
   function startGame() {
     if (!M.isHost || M.inGame) return;
     if (M.players.filter(p => p.connected).length < 2) return setMsg(ui.lobbyMsg, "Du brauchst mindestens einen Mitspieler.", true);
-    M.deck = SC.pickDeck(M.settings.rounds);
+    M.deck = SC.pickDeck(M.settings.rounds, M.settings.exp === 1);
     M.inGame = true; M.round = 0;
     M.players.forEach(p => { p.total = 0; p.hist = []; });
     M.locked = new Set(); M.guesses = new Map(); M.ready = new Set(); M.resolved = false;
@@ -274,7 +274,7 @@
     ui.plCount.textContent = `${list.length}/${MAX_PLAYERS}`;
     ui.players.innerHTML = list.map((p, i) => `<li style="--pc:${p.color};animation-delay:${i * 60}ms"><b>${esc(p.name)}</b>
       ${p.id === "h" ? '<span class="pill">Host</span>' : ""}${p.id === M.me.id ? '<span class="pill you">Du</span>' : ""}</li>`).join("");
-    for (const [seg, key] of [[ui.segRounds, "rounds"], [ui.segTimer, "timer"]])
+    for (const [seg, key] of [[ui.segRounds, "rounds"], [ui.segSkins, "exp"], [ui.segTimer, "timer"]])
       seg.querySelectorAll("button").forEach(b => { b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(+b.dataset.v === M.settings[key])); b.disabled = !M.isHost; });
     ui.startMp.hidden = !M.isHost;
     ui.startMp.disabled = list.length < 2;
@@ -506,7 +506,7 @@
     try { await navigator.clipboard.writeText(inviteLink()); lab.textContent = "Kopiert ✓"; } catch { lab.textContent = inviteLink(); }
     setTimeout(() => (lab.textContent = "Einladungslink kopieren"), 2200);
   });
-  for (const [seg, key] of [[ui.segRounds, "rounds"], [ui.segTimer, "timer"]])
+  for (const [seg, key] of [[ui.segRounds, "rounds"], [ui.segSkins, "exp"], [ui.segTimer, "timer"]])
     seg.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b || !M.isHost || M.inGame) return;
       M.settings[key] = +b.dataset.v; store.set(key, b.dataset.v); Sound.tick(.5); broadcastLobby();
