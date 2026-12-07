@@ -3,101 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Skin Check – Wie viel kostet der CS2-Skin?</title>
+<title>Skin Check – Was kostet der CS2-Skin?</title>
 <meta name="description" content="Rate den Marktpreis von Counter-Strike-2-Skins. Je näher du dran bist, desto mehr Punkte.">
-<meta name="theme-color" content="#14110e">
-<meta property="og:title" content="Skin Check – Wie viel kostet der CS2-Skin?">
-<meta property="og:description" content="Zehn Skins, ein Slider. Je näher am Marktpreis, desto mehr Punkte.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314110e'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23f5a524' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f5a524'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1b3a78">
+<meta property="og:title" content="Skin Check – Was kostet der CS2-Skin?">
+<meta property="og:description" content="Zehn Skins, ein Slider, ein Case-Opening-Reel. Wie gut kennst du den Markt?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b3a78'/%3E%3Cpath d='M8 8h48v48H8z' fill='none' stroke='%23f2d16b' stroke-width='6'/%3E%3Cpath d='M32 14v12M32 38v12M14 32h12M38 32h12' stroke='%23f2d16b' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-phase="intro">
 <a class="skip" href="#main">Zum Spiel</a>
+<div class="grain" aria-hidden="true"></div>
 
 <header class="top">
   <button class="brand" id="brand" type="button" aria-label="Zurück zum Start">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <span>Skin Check</span>
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 3h18v18H3z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 5v5M12 14v5M5 12h5M14 12h5" stroke="currentColor" stroke-width="3"/></svg>
+    <span>SKIN<b>CHECK</b></span>
   </button>
   <div class="hud" id="hud" hidden>
     <ol class="pips" id="pips" aria-hidden="true"></ol>
-    <div class="hud-num"><span class="label">Runde</span> <b id="roundNum">1</b><span class="of">/10</span></div>
-    <div class="hud-num"><span class="label">Punkte</span> <b id="totalNum">0</b></div>
+    <div class="hud-box chamf"><span class="label">Runde</span><span class="odo-wrap"><b id="roundNum">01</b><i>/10</i></span></div>
+    <div class="hud-box chamf" id="totalBox"><span class="label">Punkte</span><span class="odo" id="totalOdo" aria-live="off"></span></div>
   </div>
+  <button class="sound" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M16 8.5a5 5 0 010 7"/><path d="M19 6a9 9 0 010 12"/></g><path class="mute" d="M16 8l6 8M22 8l-6 8" stroke="currentColor" stroke-width="2.4"/></svg>
+  </button>
 </header>
 
 <main id="main">
 
   <!-- START -->
   <section class="screen intro" id="intro">
+    <div class="tape tape-a" aria-hidden="true"><div class="tape-run" id="tapeA"></div></div>
+    <div class="tape tape-b" aria-hidden="true"><div class="tape-run rev" id="tapeB"></div></div>
+
+    <div class="intro-art" id="introArt" aria-hidden="true"></div>
+
     <div class="intro-copy">
-      <p class="eyebrow">Counter-Strike 2 · Preis-Quiz</p>
-      <h1>Was kostet<br>dieser Skin?</h1>
-      <p class="lede">Zehn Skins vom Dragon Lore bis zum Sand Dune. Stell den Slider auf deinen Tipp. Je näher am Marktpreis, desto mehr Punkte.</p>
-      <ul class="rules">
-        <li><b>Logarithmisch.</b> Die Skala springt von Cent- zu Tausender-Beträgen, 10 % daneben zählt überall gleich.</li>
-        <li><b>1 000 Punkte</b> pro Runde, <b>10 000</b> insgesamt.</li>
-      </ul>
+      <p class="kicker"><span>CS2</span> Preis-Quiz</p>
+      <h1 id="introTitle" aria-label="Was kostet dieser Skin?">
+        <span class="ln"><span class="w">WAS</span> <span class="w">KOSTET</span></span>
+        <span class="ln"><span class="w">DIESER</span></span>
+        <span class="ln hl"><span class="w">SKIN?</span></span>
+      </h1>
+      <p class="lede">Zehn Skins. Ein Slider. Je näher am Marktpreis, desto mehr Punkte. Den echten Preis gibt's per Case-Opening-Reel.</p>
       <div class="intro-actions">
-        <button class="btn primary" id="startBtn" type="button">Spiel starten <span aria-hidden="true">→</span></button>
-        <p class="best" id="bestLine" hidden>Highscore <b id="bestNum">0</b></p>
+        <button class="btn" id="startBtn" type="button"><span>Spiel starten</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2"/></svg></button>
+        <p class="best" id="bestLine" hidden><span class="label">Highscore</span><b id="bestNum">0</b></p>
       </div>
     </div>
-    <div class="intro-art" id="introArt" aria-hidden="true"></div>
   </section>
 
   <!-- RUNDE -->
   <section class="screen game" id="game" hidden>
     <div class="stage" id="stage">
-      <div class="stage-img">
+      <div class="stage-bg"></div>
+      <div class="ghost" id="ghost" aria-hidden="true"></div>
+      <div class="streaks" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="stage-img" id="stageImg">
         <img id="skinImg" alt="" decoding="async" referrerpolicy="no-referrer">
         <div class="img-fallback" id="imgFallback" hidden></div>
       </div>
       <div class="stage-meta">
-        <p class="weapon" id="weapon"></p>
+        <p class="weapon"><span class="tag" id="rarityTag"></span><span id="weapon"></span></p>
         <h2 class="skin" id="skinName"></h2>
-        <div class="chips">
-          <span class="chip"><i class="dot" id="rarityDot"></i><span id="rarityName"></span></span>
-          <span class="chip" id="wearChip"></span>
+        <div class="wear" aria-hidden="false">
+          <div class="wear-bar" id="wearBar"><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="wear-name" id="wearName"></p>
         </div>
       </div>
     </div>
 
-    <div class="panel">
-      <div class="readouts">
-        <div class="readout" id="guessBox">
-          <span class="label">Dein Tipp</span>
-          <output class="price" id="guessVal" for="slider">0,00 €</output>
-        </div>
-        <div class="readout actual" id="actualBox">
-          <span class="label">Marktpreis</span>
-          <output class="price" id="actualVal">???</output>
-        </div>
+    <div class="panel chamf" id="panel">
+      <div class="price-block">
+        <span class="label">Dein Tipp</span>
+        <output class="odo big" id="guessOdo" for="slider"></output>
       </div>
 
-      <div class="track" id="track" style="--t:.5; --g:.5; --a:.5; --lo:.5; --hi:.5">
-        <div class="rail"></div>
-        <div class="fill"></div>
-        <div class="span" id="span"></div>
-        <div class="mark-actual" id="markActual"><span>Echt</span></div>
+      <div class="track" id="track" style="--g:.5;--a:.5;--lo:.5;--hi:.5">
+        <div class="rail"><div class="fill"></div><div class="span" id="span"></div></div>
+        <div class="flag" id="flag"><span id="flagPrice"></span></div>
         <input id="slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Dein Preis-Tipp in Euro">
         <div class="ticks" id="ticks" aria-hidden="true"></div>
       </div>
 
       <div class="verdict" id="verdict" aria-live="polite">
-        <p class="hint" id="hint">Pfeiltasten für Feinabstimmung · <kbd>Enter</kbd> zum Bestätigen</p>
+        <p class="hint" id="hint">← → fein · Bild↑↓ grob · <kbd>Enter</kbd> festlegen</p>
         <div class="result" id="result" hidden>
-          <div class="score"><span id="scorePlus">+</span><b id="scoreNum">0</b><span class="pts">Punkte</span></div>
-          <p class="tier" id="tier"></p>
+          <div class="stamp" id="stamp"><span id="stampText"></span></div>
+          <div class="score-line"><span class="plus">+</span><span class="odo mid" id="scoreOdo"></span><span class="label">Punkte</span></div>
           <p class="delta" id="delta"></p>
         </div>
       </div>
 
       <div class="actions">
-        <button class="btn primary" id="lockBtn" type="button">Tipp festlegen</button>
-        <button class="btn primary" id="nextBtn" type="button" hidden>Nächste Runde <span aria-hidden="true">→</span></button>
+        <button class="btn" id="lockBtn" type="button"><span>Tipp festlegen</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></button>
+        <button class="btn" id="nextBtn" type="button" hidden><span id="nextText">Nächste Runde</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2"/></svg></button>
       </div>
     </div>
   </section>
@@ -105,19 +108,37 @@
   <!-- ENDE -->
   <section class="screen end" id="end" hidden>
     <div class="end-head">
-      <p class="eyebrow">Ergebnis</p>
-      <h2 class="rank" id="rank"></h2>
-      <div class="big-score"><b id="finalScore">0</b><span>/ 10 000</span></div>
-      <p class="newbest" id="newBest" hidden>Neuer Highscore</p>
+      <p class="kicker"><span>Endstand</span></p>
+      <svg class="badge" id="badge" viewBox="0 0 120 120" aria-hidden="true"></svg>
+      <h2 class="rank" id="rank" aria-live="polite"></h2>
+      <div class="big-score"><span class="odo huge" id="finalOdo"></span><span class="of">/ 10.000</span></div>
+      <p class="newbest" id="newBest" hidden>Neuer Highscore!</p>
       <div class="end-actions">
-        <button class="btn primary" id="againBtn" type="button">Nochmal spielen</button>
-        <button class="btn ghost" id="copyBtn" type="button">Ergebnis kopieren</button>
+        <button class="btn" id="againBtn" type="button"><span>Nochmal</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2"/></svg></button>
+        <button class="btn alt" id="copyBtn" type="button"><span>Ergebnis kopieren</span></button>
       </div>
     </div>
     <ol class="recap" id="recap"></ol>
   </section>
 
 </main>
+
+<!-- Case-Opening-Reel -->
+<div class="reel-layer" id="reelLayer" aria-hidden="true">
+  <div class="reel-backdrop"></div>
+  <div class="reel-box">
+    <p class="reel-title">Marktpreis wird ermittelt</p>
+    <div class="reel-window" id="reelWindow">
+      <div class="reel-strip" id="reelStrip"></div>
+      <div class="reel-pointer"></div>
+    </div>
+    <p class="reel-skip">Klick / Leertaste zum Überspringen</p>
+  </div>
+</div>
+
+<div class="wipe" id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
 <footer class="foot">
   <p>Preise sind gerundete Näherungswerte und keine Live-Daten. Fan-Projekt, nicht von Valve oder Steam. Counter-Strike 2 und Skin-Bilder © Valve Corporation.</p>
