@@ -450,10 +450,11 @@ body.shake main,body.shake .top{animation:shake .5s linear both}
 .rrank li.me{box-shadow:0 0 0 3px var(--paper)}
 .rrank li.first{background:oklch(0.27 0.09 265);box-shadow:0 0 0 3px var(--sand)}
 .rrank li.first.me{box-shadow:0 0 0 3px var(--sand),0 0 0 6px var(--paper)}
-.rr-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:baseline;gap:12px}
+.rr-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:baseline;gap:12px}
 .rrank .pos{font:900 1.4rem/1 var(--disp);color:var(--sand);min-width:1.4em}
 .rrank li.first .pos::before{content:"★";margin-right:4px;font-size:1.1rem}
 .rrank b{font:800 1.3rem/1 var(--disp);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rrank .gp{font:800 1.05rem/1 var(--mono);color:var(--paper);white-space:nowrap}
 .rrank .dl{font:700 .9rem/1 var(--mono);opacity:.85;white-space:nowrap}
 .rrank .p{font:900 1.6rem/1 var(--disp);color:var(--c);min-width:2.4ch;text-align:right}
 .lane{position:relative;height:20px;margin:0 10px}
@@ -504,3 +505,5 @@ body.shake main,body.shake .top{animation:shake .5s linear both}
 .opt[aria-pressed=true] i::after{background:var(--sand);transform:scale(1)}
 .opt:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 .seg button{white-space:nowrap}
+
+@media(max-width:520px){.rr-top{gap:8px}.rrank .gp{font-size:.95rem}.rrank .dl{font-size:.78rem}}

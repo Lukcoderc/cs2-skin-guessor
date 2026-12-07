@@ -424,7 +424,7 @@
       const delta = x.g == null ? "kein Tipp" : Math.abs(ratio - 1) <= .005 ? "exakt" : ratio >= 11 ? `×${int(ratio)}` : ratio > 1 ? `+${Math.round((ratio - 1) * 100)} %` : `−${Math.round((1 - ratio) * 100)} %`;
       const dist = x.g == null ? "" : `${eur(Math.abs(x.g - actual))} ${x.g > actual ? "zu hoch" : "zu niedrig"}`;
       return `<li class="${x.id === M.me.id ? "me " : ""}${place === 1 ? "first" : ""}" style="--i:${i};--d:${(n - 1 - i) * 170}ms;--pc:${x.color};--c:var(${tierOf(x.pts)[2]});--a:${A};--lo:${tg == null ? A : Math.min(A, tg)};--hi:${tg == null ? A : Math.max(A, tg)};--x:${tg ?? A};--org:${tg != null && tg < A ? "right" : "left"}">
-        <div class="rr-top"><span class="pos">${place}.</span><b>${esc(x.name)}</b><span class="dl" title="${esc(dist)}">${delta}</span><span class="p">+${int(x.pts)}</span></div>
+        <div class="rr-top"><span class="pos">${place}.</span><b>${esc(x.name)}</b><span class="gp">${x.g == null ? "–" : eur(x.g)}</span><span class="dl" title="${esc(dist)}">${delta}</span><span class="p">+${int(x.pts)}</span></div>
         <div class="lane" title="${x.g == null ? "" : esc(x.name + ": " + eur(x.g))}"><i class="bar"></i><i class="aline"></i>${tg == null ? "" : `<i class="pin">${esc((x.name[0] || "?").toUpperCase())}</i>`}</div></li>`;
     }).join("");
     const pl = eur(snap(SC.toPrice(Math.max(0, lo) * 1000))), pr = eur(snap(SC.toPrice(Math.min(1, hi) * 1000)));
