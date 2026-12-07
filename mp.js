@@ -175,7 +175,7 @@
   function startGame() {
     if (!M.isHost || M.inGame) return;
     if (M.players.filter(p => p.connected).length < 2) return setMsg(ui.lobbyMsg, "Du brauchst mindestens einen Mitspieler.", true);
-    M.deck = shuffle(window.SKINS.map((_, i) => i)).slice(0, M.settings.rounds);
+    M.deck = SC.pickDeck(M.settings.rounds);
     M.inGame = true; M.round = 0;
     M.players.forEach(p => { p.total = 0; p.hist = []; });
     M.locked = new Set(); M.guesses = new Map(); M.ready = new Set(); M.resolved = false;
@@ -374,7 +374,7 @@
     odo.score.set("0", { fromZero: false });
     const diff = g - actual, pct = Math.abs(g / actual - 1) * 100;
     el.delta.textContent = me.g == null ? "Kein Tipp abgegeben." : pct <= 3 ? `Nur ${eur(Math.abs(diff))} daneben.` :
-      g > actual ? `${eur(Math.abs(diff))} zu hoch (${Math.round(pct)} %).` : `${eur(Math.abs(diff))} zu niedrig (${Math.round(100 - g / actual * 100)} %).`;
+      g > actual ? (pct >= 1000 ? `Um das ${int(g / actual)}-Fache zu hoch.` : `${eur(Math.abs(diff))} zu hoch (${Math.round(pct)} %).`) : `${eur(Math.abs(diff))} zu niedrig (${Math.round(100 - g / actual * 100)} %).`;
     renderBoard();
 
     await sleep(reduce ? 0 : 420);

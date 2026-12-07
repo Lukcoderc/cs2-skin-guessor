@@ -5,12 +5,12 @@ Counter-Strike-2-Skin-Preis-Rate-Spiel. Statische Seite ohne Build, läuft direk
 - **Solo:** 10 zufällige Skins, Slider auf den Preis, Case-Opening-Reel zeigt den echten Preis.
 - **Multiplayer:** Lobby mit 5-stelligem Code oder Einladungslink (bis 8 Spieler). Alle raten dieselben Skins, optional mit Zeitlimit. Wer am Ende die meisten Punkte hat, gewinnt.
   Die Verbindung läuft per WebRTC (PeerJS, Signalisierung über den öffentlichen PeerJS-Server), der Host verteilt die Skins und vergibt die Punkte.
-- **Skins:** ca. 380 Skins aller Waffenklassen, Messer und Handschuhe.
+- **Skins:** über 1.100 Skins (5.000+ Varianten in allen Abnutzungsgraden) aller Waffenklassen, Messer und Handschuhe; jede Partie mischt alle Seltenheitsstufen von Consumer bis Covert.
 
 ## Preise pflegen
 
 Die Preise sind gerundete Näherungswerte in EUR, keine Live-Daten. Sie stehen in `tools/prices.tsv`.
-Nach einer Änderung `data.js` neu erzeugen:
+Pro Skin reicht ein Preis in irgendeiner Abnutzung, die anderen Abnutzungsgrade werden über Faktoren je Seltenheitsstufe abgeleitet (Näherung). Nach einer Änderung `data.js` neu erzeugen:
 
 ```
 python3 tools/build_data.py

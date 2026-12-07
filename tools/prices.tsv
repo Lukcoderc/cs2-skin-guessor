@@ -386,3 +386,739 @@ Negev | Loudmouth	FT	1
 ★ Hand Wraps | Spruce DDPAT	FT	40
 ★ Bloodhound Gloves | Charred	FT	120
 ★ Bloodhound Gloves | Snakebite	FT	150
+
+# --- Consumer / Industrial / Mil-Spec (Näherungswerte) ---
+AK-47 | Crossfade	FT	0.7
+AK-47 | Green Laminate	FT	0.4
+AK-47 | Wintergreen	FT	1.5
+AK-47 | Olive Polycam	FT	0.16
+AK-47 | VariCamo Grey	FT	0.12
+AK-47 | Jungle Spray	FT	0.16
+AK-47 | Predator	FT	0.15
+AUG | Ricochet	FT	0.15
+AUG | Carved Jade	FT	0.4
+AUG | Signal Scanner	FT	0.23
+AUG | Luxe Trim	FT	0.17
+AUG | Trigger Discipline	FT	0.24
+AUG | Triqua	FT	0.21
+AUG | Plague	FT	0.4
+AUG | Tom Cat	FT	0.1
+AUG | Amber Slipstream	FT	0.6
+AUG | Copperhead	FT	0.12
+AUG | Creep	FT	0.5
+AUG | Surveillance	FT	0.03
+AUG | Snake Pit	FT	0.03
+AUG | Commando Company	FT	0.05
+AUG | Navy Murano	FT	0.05
+AUG | Contractor	FT	0.04
+AUG | Colony	FT	0.05
+AUG | Storm	FT	0.06
+AUG | Daedalus	FT	0.04
+AUG | Sweeper	FT	0.06
+AUG | Steel Sentinel	FT	0.12
+AUG | Spalted Wood	FT	0.12
+AUG | Condemned	FT	0.11
+AUG | Radiation Hazard	FT	0.12
+AWP | Black Nile	FT	0.6
+AWP | Acheron	FT	2
+AWP | Arsenic Spill	FT	0.5
+AWP | Snake Camo	FT	1.2
+AWP | Safari Mesh	FT	2.5
+CZ75-Auto | Army Sheen	FT	0.04
+CZ75-Auto | Green Plaid	FT	0.06
+CZ75-Auto | Framework	FT	0.06
+CZ75-Auto | Honey Paisley	FT	0.03
+CZ75-Auto | Indigo	FT	0.06
+CZ75-Auto | Pink Pearl	FT	0.04
+CZ75-Auto | Jungle Dashed	FT	0.06
+CZ75-Auto | Copper Fiber	FT	0.12
+CZ75-Auto | Midnight Palm	FT	0.1
+CZ75-Auto | Emerald Quartz	FT	0.28
+CZ75-Auto | Polymer	FT	0.15
+CZ75-Auto | Twist	FT	0.1
+CZ75-Auto | Distressed	FT	0.12
+CZ75-Auto | Circaetus	FT	0.12
+CZ75-Auto | Imprint	FT	0.3
+CZ75-Auto | Vendetta	FT	0.15
+CZ75-Auto | Crimson Web	FT	0.4
+CZ75-Auto | Nitro	FT	0.23
+Desert Eagle | Bronze Deco	FT	0.25
+Desert Eagle | Night Heist	FT	0.6
+Desert Eagle | Corinthian	FT	0.5
+Desert Eagle | Blue Ply	FT	0.15
+Desert Eagle | Oxide Blaze	FT	0.4
+Desert Eagle | Calligraffiti	FT	0.3
+Desert Eagle | Mint Fan	FT	0.3
+Desert Eagle | Urban Rubble	FT	0.23
+Desert Eagle | The Daily Deagle	FT	0.3
+Desert Eagle | Sputnik	FT	0.4
+Desert Eagle | The Bronze	FT	0.2
+Desert Eagle | Tilted	FT	0.2
+Desert Eagle | Mudder	FT	0.11
+Desert Eagle | Night	FT	0.16
+Dual Berettas | Heist	FT	0.05
+Dual Berettas | Briar	FT	0.04
+Dual Berettas | Moon in Libra	FT	0.04
+Dual Berettas | Contractor	FT	0.06
+Dual Berettas | Colony	FT	0.04
+Dual Berettas | BorDeux	FT	0.05
+Dual Berettas | Silver Pour	FT	0.04
+Dual Berettas | Oil Change	FT	0.04
+Dual Berettas | Cartel	FT	0.5
+Dual Berettas | Black Limba	FT	0.31
+Dual Berettas | Hideout	FT	0.31
+Dual Berettas | Tread	FT	0.1
+Dual Berettas | Elite 1.6	FT	0.3
+Dual Berettas | Balance	FT	0.21
+Dual Berettas | Ventilators	FT	0.18
+Dual Berettas | Shred	FT	0.32
+Dual Berettas | Stained	FT	0.08
+Dual Berettas | Mystic Conjunction	FT	0.08
+Dual Berettas | Pyre	FT	0.11
+Dual Berettas | Switch Board	FT	0.1
+Dual Berettas | Polished Malachite	FT	0.12
+Dual Berettas | Rose Nacre	FT	0.11
+Dual Berettas | Drift Wood	FT	0.12
+FAMAS | Faulty Wiring	FT	0.04
+FAMAS | Byproduct	FT	0.05
+FAMAS | Colony	FT	0.05
+FAMAS | Night Borre	FT	0.05
+FAMAS | Contrast Spray	FT	0.05
+FAMAS | Palm	FT	0.05
+FAMAS | Dark Water	FT	0.25
+FAMAS | Decommissioned	FT	0.3
+FAMAS | Snake Song	FT	0.3
+FAMAS | Meow 36	FT	0.4
+FAMAS | 2A2F	FT	0.3
+FAMAS | Hexane	FT	0.3
+FAMAS | Doomkitty	FT	0.35
+FAMAS | Yeti Camo	FT	0.3
+FAMAS | Crypsis	FT	0.3
+FAMAS | Macabre	FT	0.3
+FAMAS | Teardown	FT	0.3
+FAMAS | Sundown	FT	0.3
+FAMAS | Corp Defense	FT	0.1
+FAMAS | Half Sleeve	FT	0.14
+FAMAS | Halftone Wash	FT	0.1
+FAMAS | Cyanospatter	FT	0.15
+FAMAS | CaliCamo	FT	0.09
+FAMAS | Vendetta	FT	0.12
+FAMAS | Grey Ghost	FT	0.12
+Five-SeveN | Silver Quartz	FT	0.3
+Five-SeveN | Scumbria	FT	0.3
+Five-SeveN | Scrawl	FT	0.3
+Five-SeveN | Urban Hazard	FT	0.23
+Five-SeveN | Capillary	FT	0.4
+Five-SeveN | Dark Polymer	FT	0.3
+Five-SeveN | Flame Test	FT	0.3
+Five-SeveN | Crimson Blossom	FT	0.3
+Five-SeveN | Nightshade	FT	0.3
+Five-SeveN | Kami	FT	0.3
+Five-SeveN | Nitro	FT	0.18
+Five-SeveN | Fraise Crane	FT	0.3
+Five-SeveN | Coolant	FT	0.05
+Five-SeveN | Forest Night	FT	0.03
+Five-SeveN | Jungle	FT	0.05
+Five-SeveN | Contractor	FT	0.06
+Five-SeveN | Autumn Thicket	FT	0.05
+Five-SeveN | Desert Seal	FT	0.12
+Five-SeveN | Midnight Paintover	FT	0.12
+Five-SeveN | Hot Shot	FT	0.1
+Five-SeveN | Candy Apple	FT	0.12
+Five-SeveN | Sky Blue	FT	0.16
+Five-SeveN | Withered Vine	FT	0.13
+Five-SeveN | Orange Peel	FT	0.13
+G3SG1 | Ancient Ritual	FT	0.15
+G3SG1 | Arctic Camo	FT	0.08
+G3SG1 | VariCamo	FT	0.08
+G3SG1 | Green Apple	FT	0.14
+G3SG1 | Murky	FT	0.2
+G3SG1 | Violet Murano	FT	0.3
+G3SG1 | Black Sand	FT	0.28
+G3SG1 | Keeping Tabs	FT	0.23
+G3SG1 | Hunter	FT	0.21
+G3SG1 | Digital Mesh	FT	0.16
+G3SG1 | Ventilator	FT	0.23
+G3SG1 | Orange Crash	FT	0.3
+G3SG1 | New Roots	FT	0.18
+G3SG1 | Polar Camo	FT	0.03
+G3SG1 | Desert Storm	FT	0.06
+G3SG1 | Contractor	FT	0.04
+G3SG1 | Red Jasper	FT	0.04
+G3SG1 | Green Cell	FT	0.03
+G3SG1 | Safari Mesh	FT	0.04
+G3SG1 | Jungle Dashed	FT	0.03
+Galil AR | Aqua Terrace	FT	0.3
+Galil AR | Black Sand	FT	0.28
+Galil AR | Destroyer	FT	0.29
+Galil AR | Sandstorm	FT	0.4
+Galil AR | Vandal	FT	0.27
+Galil AR | Shattered	FT	0.3
+Galil AR | Kami	FT	0.21
+Galil AR | Dusk Ruins	FT	0.3
+Galil AR | Sky Mandala	FT	0.17
+Galil AR | Tuxedo	FT	0.3
+Galil AR | Akoben	FT	0.3
+Galil AR | Metallic Squeezer	FT	0.3
+Galil AR | NV	FT	0.11
+Galil AR | Winter Forest	FT	0.16
+Galil AR | Cold Fusion	FT	0.13
+Galil AR | VariCamo	FT	0.12
+Galil AR | Urban Rubble	FT	0.09
+Galil AR | Acid Dart	FT	0.12
+Galil AR | Green Apple	FT	0.09
+Galil AR | O-Ranger	FT	0.14
+Galil AR | Robin's Egg	FT	0.12
+Galil AR | Tornado	FT	0.05
+Galil AR | Grey Smoke	FT	0.04
+Galil AR | Hunting Blind	FT	0.05
+Galil AR | Sage Spray	FT	0.05
+Glock-18 | Death Rattle	FT	0.13
+Glock-18 | Ocean Topo	FT	0.08
+Glock-18 | Night	FT	0.16
+Glock-18 | Groundwater	FT	0.1
+Glock-18 | Sand Dune	FT	0.08
+Glock-18 | Red Tire	FT	0.13
+Glock-18 | Reactor	FT	0.35
+Glock-18 | Bunsen Burner	FT	0.3
+Glock-18 | Oxide Blaze	FT	0.35
+Glock-18 | Catacombs	FT	0.5
+Glock-18 | Sacrifice	FT	0.3
+Glock-18 | Off World	FT	0.3
+Glock-18 | Green Line	FT	0.3
+Glock-18 | Wraiths	FT	0.4
+Glock-18 | Winterized	FT	0.3
+Glock-18 | Clear Polymer	FT	0.4
+Glock-18 | Warhawk	FT	0.3
+Glock-18 | Blue Fissure	FT	0.5
+Glock-18 | Teal Graf	FT	0.3
+Glock-18 | Coral Bloom	FT	0.3
+M249 | Deep Relief	FT	0.22
+M249 | Spectre	FT	0.27
+M249 | O.S.I.P.R.	FT	0.3
+M249 | Warbird	FT	0.3
+M249 | Bock Blocks	FT	0.21
+M249 | Hypnosis	FT	0.16
+M249 | Humidor	FT	0.26
+M249 | Submerged	FT	0.06
+M249 | Jungle DDPAT	FT	0.03
+M249 | Sleet	FT	0.05
+M249 | Sage Camo	FT	0.06
+M249 | Jungle	FT	0.06
+M249 | Contrast Spray	FT	0.06
+M249 | Predator	FT	0.05
+M249 | Spectrogram	FT	0.15
+M249 | Blizzard Marbleized	FT	0.15
+M249 | Shipping Forecast	FT	0.15
+M249 | Gator Mesh	FT	0.12
+M249 | Midnight Palm	FT	0.08
+M4A1-S | Moss Quartz	FT	0.15
+M4A1-S | Mud-Spec	FT	0.15
+M4A1-S | Boreal Forest	FT	0.2
+M4A1-S | Wash me plz	FT	0.2
+M4A1-S | Rose Hex	FT	0.3
+M4A1-S | Blood Tiger	FT	0.7
+M4A1-S | VariCamo	FT	0.3
+M4A4 | Mainframe	FT	0.16
+M4A4 | Steel Work	FT	0.09
+M4A4 | Urban DDPAT	FT	0.1
+M4A4 | Desert Storm	FT	0.2
+M4A4 | Jungle Tiger	FT	0.15
+M4A4 | Aeolian Dark	FT	0.08
+M4A4 | Naval Shred Camo	FT	0.1
+M4A4 | Tornado	FT	0.12
+M4A4 | Dark Blossom	FT	0.12
+M4A4 | Global Offensive	FT	0.7
+M4A4 | Poly Mag	FT	0.31
+M4A4 | Magnesium	FT	0.3
+M4A4 | Converter	FT	0.26
+M4A4 | Dark Operative	FT	0.3
+M4A4 | Choppa	FT	0.3
+M4A4 | Zubastick	FT	0.3
+M4A4 | Faded Zebra	FT	0.4
+MAC-10 | Copper Borre	FT	0.15
+MAC-10 | Aloha	FT	0.29
+MAC-10 | Nuclear Garden	FT	0.3
+MAC-10 | Carnivore	FT	0.21
+MAC-10 | Rangeen	FT	0.28
+MAC-10 | Monkeyflage	FT	0.27
+MAC-10 | Ensnared	FT	0.2
+MAC-10 | Pipsqueak	FT	0.26
+MAC-10 | Classic Crate	FT	0.3
+MAC-10 | Whitefish	FT	0.23
+MAC-10 | Poplar Thicket	FT	0.19
+MAC-10 | Arabesque Mosaic	FT	0.23
+MAC-10 | Light Box	FT	0.21
+MAC-10 | Ultraviolet	FT	0.4
+MAC-10 | Commuter	FT	0.11
+MAC-10 | Echoing Sands	FT	0.08
+MAC-10 | Calf Skin	FT	0.12
+MAC-10 | Snow Splash	FT	0.11
+MAC-10 | Acid Hex	FT	0.09
+MAC-10 | Video Cam	FT	0.15
+MAC-10 | Candy Apple	FT	0.12
+MAC-10 | Palm	FT	0.12
+MAC-10 | Urban DDPAT	FT	0.04
+MAC-10 | Strats	FT	0.03
+MAC-10 | Bronzer	FT	0.04
+MAC-10 | Indigo	FT	0.04
+MAC-10 | Tornado	FT	0.04
+MAC-10 | Storm Camo	FT	0.05
+MAC-10 | Sienna Damask	FT	0.05
+MAC-10 | Surfwood	FT	0.05
+MAG-7 | Chainmail	FT	0.15
+MAG-7 | Wildwood	FT	0.13
+MAG-7 | Hard Water	FT	0.21
+MAG-7 | Sonar	FT	0.28
+MAG-7 | Heaven Guard	FT	0.22
+MAG-7 | Insomnia	FT	0.17
+MAG-7 | Foresight	FT	0.27
+MAG-7 | Copper Coated	FT	0.3
+MAG-7 | Popdog	FT	0.3
+MAG-7 | Counter Terrace	FT	0.28
+MAG-7 | Resupply	FT	0.29
+MAG-7 | MAGnitude	FT	0.28
+MAG-7 | Hazard	FT	0.2
+MAG-7 | Firestarter	FT	0.3
+MAG-7 | Navy Sheen	FT	0.03
+MAG-7 | Seabird	FT	0.05
+MAG-7 | Copper Oxide	FT	0.03
+MAG-7 | Sand Dune	FT	0.04
+MAG-7 | Storm	FT	0.04
+MAG-7 | Irradiated Alert	FT	0.06
+MP5-SD | Co-Processor	FT	0.3
+MP5-SD | Desert Strike	FT	0.23
+MP5-SD | Liquidation	FT	0.3
+MP5-SD | Condition Zero	FT	0.5
+MP5-SD | Acid Wash	FT	0.3
+MP5-SD | Necro Jr.	FT	0.3
+MP5-SD | Gold Leaf	FT	0.3
+MP5-SD | Statics	FT	0.3
+MP5-SD | Focus	FT	0.3
+MP5-SD | Savannah Halftone	FT	0.08
+MP5-SD | Snow Splash	FT	0.14
+MP5-SD | Nitro	FT	0.12
+MP5-SD | Picnic	FT	0.1
+MP5-SD | Neon Squeezer	FT	0.13
+MP5-SD | Bamboo Garden	FT	0.06
+MP5-SD | Lime Hex	FT	0.06
+MP5-SD | Dirt Drop	FT	0.06
+MP7 | Motherboard	FT	0.13
+MP7 | Vault Heist	FT	0.2
+MP7 | Astrolabe	FT	0.11
+MP7 | Tall Grass	FT	0.1
+MP7 | Gunsmoke	FT	0.12
+MP7 | Coral Paisley	FT	0.12
+MP7 | Base-2	FT	0.14
+MP7 | Orange Peel	FT	0.13
+MP7 | Armor Core	FT	0.3
+MP7 | Urban Hazard	FT	0.3
+MP7 | Guerrilla	FT	0.22
+MP7 | Mischief	FT	0.29
+MP7 | Cirrus	FT	0.15
+MP7 | Full Stop	FT	0.18
+MP7 | Whiteout	FT	0.28
+MP7 | Teal Blossom	FT	0.19
+MP7 | Akoben	FT	0.21
+MP7 | Sunbaked	FT	0.04
+MP7 | Forest DDPAT	FT	0.06
+MP7 | Olive Plaid	FT	0.04
+MP7 | Short Ochre	FT	0.05
+MP7 | Groundwater	FT	0.06
+MP7 | Scorched	FT	0.05
+MP7 | Asterion	FT	0.05
+MP7 | Army Recon	FT	0.03
+MP7 | Prey	FT	0.05
+MP9 | Sand Scale	FT	0.17
+MP9 | Pandora's Box	FT	0.4
+MP9 | Dark Age	FT	0.5
+MP9 | Music Box	FT	0.4
+MP9 | Bioleak	FT	0.19
+MP9 | Black Sand	FT	0.25
+MP9 | Deadly Poison	FT	0.5
+MP9 | Featherweight	FT	0.3
+MP9 | Capillary	FT	0.3
+MP9 | Modest Threat	FT	0.25
+MP9 | Cobalt Paisley	FT	0.15
+MP9 | Shredded	FT	0.25
+MP9 | Nexus	FT	0.32
+MP9 | Spy Prototype	FT	0.3
+MP9 | Broken Record	FT	0.18
+MP9 | Army Sheen	FT	0.04
+MP9 | Buff Blue	FT	0.04
+MP9 | Multi-Terrain	FT	0.06
+MP9 | Green Plaid	FT	0.05
+MP9 | Slide	FT	0.06
+MP9 | Storm	FT	0.05
+MP9 | Pine	FT	0.05
+MP9 | Dizzy	FT	0.04
+MP9 | Bee-Tron	FT	0.05
+MP9 | Dry Season	FT	0.05
+MP9 | Sand Dashed	FT	0.06
+MP9 | Dune Asp	FT	0.14
+MP9 | Old Roots	FT	0.09
+MP9 | Orange Peel	FT	0.14
+Negev | Army Sheen	FT	0.05
+Negev | Boroque Sand	FT	0.05
+Negev | Raw Ceramic	FT	0.04
+Negev | Drop Me	FT	0.21
+Negev | Prototype	FT	0.21
+Negev | Desert-Strike	FT	0.26
+Negev | Ultralight	FT	0.3
+Negev | Dazzle	FT	0.19
+Negev | Phoenix Stencil	FT	0.18
+Negev | Infrastructure	FT	0.31
+Negev | Terrain	FT	0.23
+Negev | Wall Bang	FT	0.1
+Negev | Bulkhead	FT	0.11
+Negev | CaliCamo	FT	0.11
+Negev | Sour Grapes	FT	0.12
+Negev | Nuclear Waste	FT	0.12
+Negev | Palm	FT	0.13
+Nova | Army Sheen	FT	0.04
+Nova | Walnut	FT	0.04
+Nova | Mandrel	FT	0.04
+Nova | Moon in Libra	FT	0.05
+Nova | Currents	FT	0.05
+Nova | Marsh Grass	FT	0.03
+Nova | Forest Leaves	FT	0.05
+Nova | Polar Mesh	FT	0.03
+Nova | Caged Steel	FT	0.14
+Nova | Rust Coat	FT	0.11
+Nova | Morning Sun	FT	0.11
+Nova | Green Apple	FT	0.12
+Nova | Turquoise Pour	FT	0.14
+Nova | Rain Station	FT	0.15
+Nova | Exo	FT	0.17
+Nova | Plume	FT	0.26
+Nova | Ranger	FT	0.24
+Nova | Wurst Hölle	FT	0.6
+Nova | Wood Fired	FT	0.28
+Nova | Yorkshire	FT	0.2
+Nova | Blaze Orange	FT	0.3
+Nova | Modern Hunter	FT	0.3
+Nova | Tempest	FT	0.3
+Nova | Quick Sand	FT	0.31
+Nova | Interlock	FT	0.28
+Nova | Dark Sigil	FT	0.18
+Nova | Ghost Camo	FT	0.17
+Nova | Windblown	FT	0.18
+P2000 | Panther Camo	FT	0.11
+P2000 | Coach Class	FT	0.16
+P2000 | Coral Halftone	FT	0.15
+P2000 | Granite Marbleized	FT	0.15
+P2000 | Grassland	FT	0.15
+P2000 | Marsh	FT	0.08
+P2000 | Pathfinder	FT	0.1
+P2000 | Grassland Leaves	FT	0.15
+P2000 | Chainmail	FT	0.17
+P2000 | Dispatch	FT	0.26
+P2000 | Imperial	FT	0.23
+P2000 | Gnarled	FT	0.26
+P2000 | Pulse	FT	0.19
+P2000 | Urban Hazard	FT	0.16
+P2000 | Lifted Spirits	FT	0.17
+P2000 | Turf	FT	0.16
+P2000 | Red FragCam	FT	0.15
+P2000 | Red Wing	FT	0.19
+P2000 | Sure Grip	FT	0.16
+P2000 | Grip Tape	FT	0.17
+P2000 | Royal Baroque	FT	0.3
+P250 | Verdigris	FT	0.3
+P250 | Cassette	FT	0.16
+P250 | Contaminant	FT	0.3
+P250 | Re.built	FT	0.3
+P250 | Black & Tan	FT	0.28
+P250 | Exchanger	FT	0.3
+P250 | Modern Hunter	FT	0.3
+P250 | Bengal Tiger	FT	0.18
+P250 | Hive	FT	0.18
+P250 | Red Tide	FT	0.28
+P250 | Bullfrog	FT	0.2
+P250 | Whiteout	FT	0.3
+P250 | Small Game	FT	0.28
+P250 | Dark Filigree	FT	0.11
+P250 | Constructivist	FT	0.14
+P250 | Facets	FT	0.08
+P250 | Gunsmoke	FT	0.08
+P250 | Crimson Kimono	FT	0.12
+P250 | Contamination	FT	0.09
+P250 | Sedimentary	FT	0.15
+P250 | Facility Draft	FT	0.05
+P250 | Boreal Forest	FT	0.04
+P250 | Forest Night	FT	0.04
+P250 | Sleet	FT	0.06
+P250 | Copper Oxide	FT	0.05
+P250 | Drought	FT	0.06
+P250 | Mint Kimono	FT	0.04
+P250 | Plum Netting	FT	0.06
+P90 | Ancient Earth	FT	0.05
+P90 | Desert Halftone	FT	0.05
+P90 | Desert DDPAT	FT	0.06
+P90 | Blue Tac	FT	0.04
+P90 | Storm	FT	0.04
+P90 | Scorched	FT	0.04
+P90 | Sand Spray	FT	0.06
+P90 | Tiger Pit	FT	0.17
+P90 | Baroque Red	FT	0.3
+P90 | Module	FT	0.18
+P90 | Grim	FT	0.25
+P90 | Off World	FT	0.21
+P90 | Freight	FT	0.32
+P90 | Traction	FT	0.29
+P90 | Facility Negative	FT	0.27
+P90 | Cocoa Rampage	FT	0.3
+P90 | Schematic	FT	0.25
+P90 | Aeolian Light	FT	0.31
+P90 | Reef Grief	FT	0.21
+P90 | Glacier Mesh	FT	0.3
+P90 | Teardown	FT	0.31
+P90 | Leather	FT	0.13
+P90 | Mustard Gas	FT	0.16
+P90 | Straight Dimes	FT	0.09
+P90 | Sunset Lily	FT	0.12
+P90 | Verdant Growth	FT	0.1
+P90 | Fallout Warning	FT	0.15
+P90 | Wash me	FT	0.12
+P90 | Ash Wood	FT	0.12
+PP-Bizon | Breaker Box	FT	0.15
+PP-Bizon | Traitor	FT	0.16
+PP-Bizon | Night Ops	FT	0.13
+PP-Bizon | Chemical Green	FT	0.09
+PP-Bizon | Candy Apple	FT	0.11
+PP-Bizon | Cold Cell	FT	0.16
+PP-Bizon | Cobalt Halftone	FT	0.3
+PP-Bizon | Brass	FT	0.26
+PP-Bizon | Rust Coat	FT	0.25
+PP-Bizon | RMX	FT	0.32
+PP-Bizon | Photic Zone	FT	0.15
+PP-Bizon | Night Riot	FT	0.26
+PP-Bizon | Lumen	FT	0.23
+PP-Bizon | Runic	FT	0.2
+PP-Bizon | Harvester	FT	0.21
+PP-Bizon | Jungle Slipstream	FT	0.29
+PP-Bizon | Modern Hunter	FT	0.3
+PP-Bizon | Bamboo Print	FT	0.06
+PP-Bizon | Facility Sketch	FT	0.05
+PP-Bizon | Anolis	FT	0.05
+PP-Bizon | Death Rattle	FT	0.05
+PP-Bizon | Wood Block Camo	FT	0.05
+PP-Bizon | Bizoom	FT	0.05
+PP-Bizon | Thermal Currents	FT	0.06
+PP-Bizon | Seabird	FT	0.03
+PP-Bizon | Forest Leaves	FT	0.04
+PP-Bizon | Irradiated Alert	FT	0.05
+PP-Bizon | Sand Dashed	FT	0.05
+PP-Bizon | Urban Dashed	FT	0.05
+R8 Revolver | Survivalist	FT	0.3
+R8 Revolver | Bone Forged	FT	0.3
+R8 Revolver | Memento	FT	0.3
+R8 Revolver | Junk Yard	FT	0.3
+R8 Revolver | Grip	FT	0.3
+R8 Revolver | Monarch	FT	0.3
+R8 Revolver | Tango	FT	0.3
+R8 Revolver | Phoenix Marker	FT	0.08
+R8 Revolver | Leafhopper	FT	0.13
+R8 Revolver | Nitro	FT	0.08
+R8 Revolver | Dark Chamber	FT	0.13
+R8 Revolver | Inlay	FT	0.06
+R8 Revolver | Desert Brush	FT	0.06
+R8 Revolver | Night	FT	0.04
+R8 Revolver | Mauve Aside	FT	0.03
+R8 Revolver | Cobalt Grip	FT	0.03
+R8 Revolver | Canal Spray	FT	0.05
+SCAR-20 | Army Sheen	FT	0.06
+SCAR-20 | Stone Mosaico	FT	0.05
+SCAR-20 | Zinc	FT	0.06
+SCAR-20 | Short Ochre	FT	0.03
+SCAR-20 | Contractor	FT	0.05
+SCAR-20 | Storm	FT	0.06
+SCAR-20 | Sand Mesh	FT	0.06
+SCAR-20 | Arctic Camo Panels	FT	0.15
+SCAR-20 | Sirocco Script	FT	0.11
+SCAR-20 | Palm	FT	0.09
+SCAR-20 | Brass	FT	0.19
+SCAR-20 | Grotto	FT	0.25
+SCAR-20 | Blueprint	FT	0.27
+SCAR-20 | Wild Berry	FT	0.25
+SCAR-20 | Assault	FT	0.3
+SCAR-20 | Green Marine	FT	0.27
+SCAR-20 | Fragments	FT	0.29
+SCAR-20 | Jungle Slipstream	FT	0.26
+SCAR-20 | Outbreak	FT	0.3
+SCAR-20 | Trail Blazer	FT	0.29
+SCAR-20 | Caged	FT	0.31
+SCAR-20 | Torn	FT	0.22
+SCAR-20 | Poultrygeist	FT	0.3
+SG 553 | Desert Blossom	FT	0.18
+SG 553 | Damascus Steel	FT	0.28
+SG 553 | Aerial	FT	0.3
+SG 553 | Atlas	FT	0.27
+SG 553 | Cyberforce	FT	0.21
+SG 553 | Berry Gel Coat	FT	0.24
+SG 553 | Heavy Metal	FT	0.3
+SG 553 | Ol' Rusty	FT	0.17
+SG 553 | Ultraviolet	FT	0.3
+SG 553 | Aloha	FT	0.19
+SG 553 | Wave Spray	FT	0.32
+SG 553 | Lush Ruins	FT	0.04
+SG 553 | Army Sheen	FT	0.04
+SG 553 | Safari Print	FT	0.05
+SG 553 | Tornado	FT	0.04
+SG 553 | Night Camo	FT	0.06
+SG 553 | Barricade	FT	0.04
+SG 553 | Bleached	FT	0.04
+SG 553 | Waves Perforated	FT	0.05
+SG 553 | Traveler	FT	0.11
+SG 553 | Basket Halftone	FT	0.11
+SG 553 | Candy Apple	FT	0.16
+SG 553 | Gator Mesh	FT	0.16
+SG 553 | Fallout Warning	FT	0.13
+SSG 08 | Threat Detected	FT	0.25
+SSG 08 | Dark Water	FT	0.3
+SSG 08 | Mainframe 001	FT	0.27
+SSG 08 | Necropos	FT	0.3
+SSG 08 | Hand Brake	FT	0.3
+SSG 08 | Zeno	FT	0.3
+SSG 08 | Orange Filigree	FT	0.3
+SSG 08 | Detour	FT	0.3
+SSG 08 | Spring Twilly	FT	0.3
+SSG 08 | Blush Pour	FT	0.3
+SSG 08 | Memorial	FT	0.3
+SSG 08 | Dezastre	FT	0.3
+SSG 08 | Azure Glyph	FT	0.11
+SSG 08 | Calligrafaux	FT	0.1
+SSG 08 | Halftone Whorl	FT	0.14
+SSG 08 | Mayan Dreams	FT	0.08
+SSG 08 | Tiger Tear	FT	0.1
+SSG 08 | Tropical Storm	FT	0.12
+SSG 08 | Sans Comic	FT	0.04
+SSG 08 | Green Ceramic	FT	0.03
+SSG 08 | Blue Spruce	FT	0.04
+SSG 08 | Red Stone	FT	0.04
+SSG 08 | Sand Dune	FT	0.06
+SSG 08 | Grey Smoke	FT	0.05
+SSG 08 | Lichen Dashed	FT	0.05
+SSG 08 | Jungle Dashed	FT	0.05
+SSG 08 | Prey	FT	0.06
+Sawed-Off | Copper	FT	0.27
+Sawed-Off | Morris	FT	0.16
+Sawed-Off | Zander	FT	0.2
+Sawed-Off | First Class	FT	0.3
+Sawed-Off | Black Sand	FT	0.25
+Sawed-Off | Spirit Board	FT	0.22
+Sawed-Off | Full Stop	FT	0.27
+Sawed-Off | Fusion	FT	0.3
+Sawed-Off | Lunar Wyrm	FT	0.17
+Sawed-Off | Runoff	FT	0.06
+Sawed-Off | Bamboo Shadow	FT	0.04
+Sawed-Off | Forest DDPAT	FT	0.06
+Sawed-Off | Parched	FT	0.05
+Sawed-Off | Clay Ambush	FT	0.03
+Sawed-Off | Crimson Batik	FT	0.04
+Sawed-Off | Irradiated Alert	FT	0.06
+Sawed-Off | Jungle Thicket	FT	0.03
+Sawed-Off | Sage Spray	FT	0.04
+Sawed-Off | Mosaico	FT	0.14
+Sawed-Off | Snake Camo	FT	0.12
+Tec-9 | Brass	FT	0.15
+Tec-9 | Cut Out	FT	0.26
+Tec-9 | Cracked Opal	FT	0.3
+Tec-9 | Flash Out	FT	0.17
+Tec-9 | Rebel	FT	0.22
+Tec-9 | Mummy's Rot	FT	0.23
+Tec-9 | Sandstorm	FT	0.18
+Tec-9 | Snek-9	FT	0.24
+Tec-9 | Fubar	FT	0.19
+Tec-9 | Jambiya	FT	0.18
+Tec-9 | Blast From the Past	FT	0.32
+Tec-9 | Terrace	FT	0.25
+Tec-9 | Safety Net	FT	0.22
+Tec-9 | Slag	FT	0.24
+Tec-9 | Sultan	FT	0.2
+Tec-9 | Bamboo Forest	FT	0.04
+Tec-9 | Urban DDPAT	FT	0.05
+Tec-9 | Phoenix Chalk	FT	0.06
+Tec-9 | Raw Ceramic	FT	0.04
+Tec-9 | Groundwater	FT	0.05
+Tec-9 | Blue Blast	FT	0.05
+Tec-9 | Tornado	FT	0.05
+Tec-9 | Army Mesh	FT	0.05
+Tec-9 | Hades	FT	0.12
+Tec-9 | Orange Murano	FT	0.1
+Tec-9 | VariCamo	FT	0.14
+Tec-9 | Banana Leaf	FT	0.12
+Tec-9 | Tiger Stencil	FT	0.1
+Tec-9 | Garter-9	FT	0.08
+Tec-9 | Citric Acid	FT	0.08
+Tec-9 | Rust Leaf	FT	0.15
+Tec-9 | Perimeter	FT	0.13
+UMP-45 | Mechanism	FT	0.09
+UMP-45 | Gunsmoke	FT	0.15
+UMP-45 | Houndstooth	FT	0.13
+UMP-45 | Fallout Warning	FT	0.1
+UMP-45 | Oscillator	FT	0.29
+UMP-45 | Minotaur's Labyrinth	FT	0.3
+UMP-45 | Briefing	FT	0.23
+UMP-45 | Riot	FT	0.25
+UMP-45 | Roadblock	FT	0.18
+UMP-45 | Day Lily	FT	0.22
+UMP-45 | Labyrinth	FT	0.16
+UMP-45 | Full Stop	FT	0.2
+UMP-45 | Warm Blooded	FT	0.3
+UMP-45 | Bone Pile	FT	0.15
+UMP-45 | Delusion	FT	0.23
+UMP-45 | Motorized	FT	0.24
+UMP-45 | Fragment	FT	0.23
+UMP-45 | Late Night Transit	FT	0.32
+UMP-45 | Facility Dark	FT	0.05
+UMP-45 | Urban DDPAT	FT	0.04
+UMP-45 | Mudder	FT	0.04
+UMP-45 | Caramel	FT	0.05
+UMP-45 | Indigo	FT	0.04
+UMP-45 | Green Swirl	FT	0.06
+UMP-45 | Scorched	FT	0.04
+USP-S | Purple DDPAT	FT	0.3
+USP-S | Business Class	FT	0.18
+USP-S | Black Lotus	FT	0.3
+USP-S | Alpine Camo	FT	0.15
+USP-S | Blood Tiger	FT	0.4
+USP-S | Night Ops	FT	0.24
+USP-S | Tropical Breeze	FT	0.23
+USP-S | Check Engine	FT	0.15
+USP-S | 27	FT	0.3
+USP-S | PC-GRN	FT	0.22
+USP-S | Silent Shot	FT	0.22
+USP-S | Desert Tactical	FT	0.1
+USP-S | Royal Blue	FT	0.15
+USP-S | Para Green	FT	0.15
+USP-S | Pathfinder	FT	0.12
+USP-S | Forest Leaves	FT	0.13
+XM1014 | Charter	FT	0.05
+XM1014 | Hieroglyph	FT	0.06
+XM1014 | Canvas Cloud	FT	0.06
+XM1014 | Grassland	FT	0.03
+XM1014 | Jungle	FT	0.03
+XM1014 | Blue Spruce	FT	0.04
+XM1014 | Urban Perforated	FT	0.06
+XM1014 | Blue Tire	FT	0.04
+XM1014 | Frost Borre	FT	0.3
+XM1014 | Bone Machine	FT	0.27
+XM1014 | Red Leather	FT	0.18
+XM1014 | Oxide Blaze	FT	0.15
+XM1014 | Watchdog	FT	0.28
+XM1014 | Copperflage	FT	0.22
+XM1014 | Halftone Shift	FT	0.19
+XM1014 | Red Python	FT	0.23
+XM1014 | VariCamo Blue	FT	0.2
+XM1014 | Slipstream	FT	0.26
+XM1014 | Run Run Run	FT	0.29
+XM1014 | Irezumi	FT	0.25
+XM1014 | Mockingbird	FT	0.28
+XM1014 | Blue Steel	FT	0.1
+XM1014 | Banana Leaf	FT	0.11
+XM1014 | CaliCamo	FT	0.12
+XM1014 | Gum Wall Camo	FT	0.12
+XM1014 | XoooM	FT	0.12
+XM1014 | Fallout Warning	FT	0.15
+XM1014 | Black Site	FT	0.16

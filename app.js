@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const MIN = 0.05, MAX = 5000, STEPS = 1000, ROUNDS = 10, K = 2.2;
+  const MIN = 0.03, MAX = 5000, STEPS = 1000, ROUNDS = 10, K = 2.2;
   const LN = Math.log(MAX / MIN);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = id => document.getElementById(id);
@@ -177,6 +177,27 @@
   }
   const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
+  /* ---------- Deck: je Runde eine andere Seltenheitsstufe, jeder Skin nur einmal ---------- */
+  const bucketOf = s => (s.k !== "gun" || s.r === "Contraband") ? "special" : s.r;
+  function pickDeck(n) {
+    const buckets = new Map();                       // Stufe -> Map(skin-key -> Indizes der Abnutzungsvarianten)
+    window.SKINS.forEach((s, i) => {
+      const b = bucketOf(s); if (!buckets.has(b)) buckets.set(b, new Map());
+      const m = buckets.get(b); if (!m.has(s.key)) m.set(s.key, []); m.get(s.key).push(i);
+    });
+    const used = new Set(), out = [];
+    let order = [];
+    while (out.length < n) {
+      if (!order.length) order = shuffle([...buckets.keys()]);   // jede Runde-Gruppe enthält alle Stufen
+      const m = buckets.get(order.pop());
+      const keys = [...m.keys()].filter(k => !used.has(k));
+      if (!keys.length) continue;
+      const key = keys[Math.random() * keys.length | 0], vs = m.get(key);
+      used.add(key); out.push(vs[Math.random() * vs.length | 0]);
+    }
+    return shuffle(out);
+  }
+
   /* ---------- Zustand ---------- */
   const hooks = { lock: null, next: null, brand: null };
   let deck = [], round = 0, total = 0, history = [], phase = "intro", current = null, guess = 0;
@@ -192,7 +213,7 @@
 
   /* ---------- Skala ---------- */
   (function buildTicks() {
-    const marks = [[MIN, "0,05"], [1, "1 €"], [10, "10 €"], [100, "100 €"], [1000, "1k €"], [MAX, "5k €"]];
+    const marks = [[MIN, "0,03"], [1, "1 €"], [10, "10 €"], [100, "100 €"], [1000, "1k €"], [MAX, "5k €"]];
     el.ticks.innerHTML = marks.map(([p, l]) => `<span style="--p:${toT(p)}">${l}</span>`).join("");
   })();
 
@@ -214,7 +235,7 @@
     const pool = window.SKINS.filter(s => s.k === "gun" && s.p >= 20);
     const pick = shuffle(pool.slice()).slice(0, 3);
     el.introArt.innerHTML = pick.map(s => `<div class="art" style="--c:${s.c}"><img src="${s.img}" alt="" referrerpolicy="no-referrer" decoding="async"></div>`).join("");
-    const names = shuffle(window.SKINS.map(s => `${s.w} ${s.s}`)).slice(0, 12);
+    const names = shuffle([...new Set(window.SKINS.map(s => `${s.w} ${s.s}`))]).slice(0, 12);
     const run = names.map(n => `<span>${n}</span>`).join("");
     el.tapeA.innerHTML = run + run; el.tapeB.innerHTML = run + run;
     [...el.introTitle.querySelectorAll(".w")].forEach((w, i) => w.style.setProperty("--i", i));
@@ -228,7 +249,7 @@
     if (phase !== "intro" && phase !== "end") return;
     Sound.ensure(); Sound.click();
     setPhase("busy");
-    deck = shuffle(window.SKINS.slice()).slice(0, ROUNDS);
+    deck = pickDeck(ROUNDS).map(i => window.SKINS[i]);
     round = 0; total = 0; history = [];
     el.pips.innerHTML = deck.map(() => "<li></li>").join("");
     odo.total.set("0", { fromZero: false });
@@ -343,7 +364,7 @@
     const diff = guess - actual, pct = Math.abs(guess / actual - 1) * 100;
     el.delta.textContent = pts === 1000 && Math.abs(diff) < 0.005 ? "Auf den Cent genau." :
       pct <= 3 ? `Nur ${eur(Math.abs(diff))} daneben.` :
-      guess > actual ? `${eur(Math.abs(diff))} zu hoch (${Math.round(pct)} %).` :
+      guess > actual ? (pct >= 1000 ? `Um das ${int(guess / actual)}-Fache zu hoch.` : `${eur(Math.abs(diff))} zu hoch (${Math.round(pct)} %).`) :
       `${eur(Math.abs(diff))} zu niedrig (${Math.round(100 - guess / actual * 100)} %).`;
 
     setPhase("reveal");
@@ -488,7 +509,7 @@
   window.SC = {
     el, odo, Sound, reduce, $, sleep, raf, eur, int, num, toPrice, toT, snap, score, tierOf, TIERS, cssVar, priceColor,
     shake, flash, wipe, burst, show, setPhase, restart, store, shuffle, hooks, preload, renderIntro, setGuessFromSlider,
-    setupRound, runReel,
+    setupRound, runReel, pickDeck,
     get phase() { return phase; }, get current() { return current; }, get guess() { return guess; },
     mp: null,
   };
