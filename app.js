@@ -2,7 +2,8 @@
   "use strict";
 
   const MIN = 0.03, MAX = 5000, STEPS = 1000, ROUNDS = 10, K = 2.2;
-  const LN = Math.log(MAX / MIN);
+  const EXP_MIN = 50;                                // „teuer“ = Variante ab 50 €
+  let LO = MIN, LN = Math.log(MAX / LO);             // untere Slider-Grenze (im Teuer-Modus 50 €)
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = id => document.getElementById(id);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -30,11 +31,11 @@
   const num = p => (p < 100 ? nf2 : nf0).format(p);
   const eur = p => num(p) + " €";
   const int = n => nf0.format(Math.round(n));
-  const toPrice = v => MIN * Math.pow(MAX / MIN, v / STEPS);
-  const toT = p => Math.min(1, Math.max(0, Math.log(p / MIN) / LN));
+  const toPrice = v => LO * Math.pow(MAX / LO, v / STEPS);
+  const toT = p => Math.min(1, Math.max(0, Math.log(p / LO) / LN));
   const snap = p => {
     const s = p < 1 ? 0.01 : p < 10 ? 0.05 : p < 100 ? 0.5 : p < 1000 ? 5 : 10;
-    return Math.max(MIN, Math.round(p / s) * s);
+    return Math.max(LO, Math.round(p / s) * s);
   };
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const score = (g, a) => Math.abs(g / a - 1) <= 0.03 ? 1000 : Math.round(1000 * Math.exp(-K * Math.abs(Math.log(g / a))));
@@ -179,7 +180,6 @@
 
   /* ---------- Deck: je Runde eine andere Seltenheitsstufe, jeder Skin nur einmal ---------- */
   const bucketOf = s => (s.k !== "gun" || s.r === "Contraband") ? "special" : s.r;
-  const EXP_MIN = 50;                                // „teuer“ = Variante ab 50 €
   function pickDeck(n, expensive) {
     if (expensive) {                                 // nur teure Skins: jeder Skin einmal, zufällige teure Abnutzung
       const m = new Map();
@@ -218,10 +218,13 @@
   const restart = (node, cls) => { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); };
 
   /* ---------- Skala ---------- */
-  (function buildTicks() {
-    const marks = [[MIN, "0,03"], [1, "1 €"], [10, "10 €"], [100, "100 €"], [1000, "1k €"], [MAX, "5k €"]];
+  function buildTicks() {
+    const marks = LO > MIN ? [[LO, "50 €"], [100, "100 €"], [200, "200 €"], [500, "500 €"], [1000, "1k €"], [MAX, "5k €"]]
+      : [[MIN, "0,03"], [1, "1 €"], [10, "10 €"], [100, "100 €"], [1000, "1k €"], [MAX, "5k €"]];
     el.ticks.innerHTML = marks.map(([p, l]) => `<span style="--p:${toT(p)}">${l}</span>`).join("");
-  })();
+  }
+  function setRange(expensive) { LO = expensive ? EXP_MIN : MIN; LN = Math.log(MAX / LO); buildTicks(); }
+  buildTicks();
 
   let lastTickV = 500, hotTimer = 0;
   function setGuessFromSlider(fromUser) {
@@ -258,6 +261,7 @@
     if (phase !== "intro" && phase !== "end") return;
     Sound.ensure(); Sound.click();
     setPhase("busy");
+    setRange(expOn);
     deck = pickDeck(ROUNDS, expOn).map(i => window.SKINS[i]);
     round = 0; total = 0; history = [];
     el.pips.innerHTML = deck.map(() => "<li></li>").join("");
@@ -305,7 +309,7 @@
   async function runReel(actual) {
     if (reduce) return;
     const WIN = 40, N = 50;
-    const rnd = () => snap(MIN * 2 * Math.pow(MAX / (MIN * 2), Math.random()));
+    const base = LO > MIN ? LO : MIN * 2, rnd = () => snap(base * Math.pow(MAX / base, Math.random()));
     const prices = Array.from({ length: N }, (_, i) => i === WIN ? actual : i === WIN - 1 ? snap(actual * (.45 + Math.random() * .3)) : i === WIN + 1 ? snap(actual * (1.5 + Math.random())) : rnd());
     el.reelStrip.innerHTML = prices.map(p => `<div class="tile" style="--tc:${priceColor(p)}"><b>${eur(p)}</b></div>`).join("");
     el.reelStrip.style.transform = "translateX(0)";
@@ -519,7 +523,7 @@
   window.SC = {
     el, odo, Sound, reduce, $, sleep, raf, eur, int, num, toPrice, toT, snap, score, tierOf, TIERS, cssVar, priceColor,
     shake, flash, wipe, burst, show, setPhase, restart, store, shuffle, hooks, preload, renderIntro, setGuessFromSlider,
-    setupRound, runReel, pickDeck,
+    setupRound, runReel, pickDeck, setRange,
     get phase() { return phase; }, get current() { return current; }, get guess() { return guess; },
     mp: null,
   };

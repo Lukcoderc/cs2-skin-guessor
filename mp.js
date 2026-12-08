@@ -290,6 +290,7 @@
     el.track.classList.remove("revealed"); el.nextBtn.disabled = false;
   }
   async function onStart(m) {
+    SC.setRange(m.settings.exp === 1);
     M.deck = m.deck; M.settings = m.settings; M.round = 0; M.inGame = true; M.myTotal = 0;
     M.players = M.isHost ? M.players : m.players.map(p => ({ ...p, hist: [] }));
     M.players.forEach(p => { p.total = 0; });
